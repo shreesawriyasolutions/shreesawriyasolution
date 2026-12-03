@@ -305,3 +305,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
 - If the owner confirms nearby towns he serves (e.g. customers from Safidon/Jind/Panipat side), add one honest visible line + matching areaServed — no town pages.
+
+## 2026-12-03 – No site change (checked the 3 new Our Works photos)
+- Research: searched "mobile repair Assandh" and "iPhone back glass replacement Karnal". Results are Flipkart city pages (Chandigarh, Gurgaon), IndiaMART, Cashify, Google Sites/odoo/ueni/github.io shops from other towns and Apple support pages; still no Assandh/Karnal repair website competing.
+- Checked the owner's new Our Works items (iPhone back glass replacement, Redmi FRP lock, iPhone 14 Pro Max upper swap): each already has a specific alt text in our-works.json; images are 1600×1000 like the others. Back two are progressive ~230 KB; the upper-swap photo is baseline 288 KB — re-encoding at q80 would save only ~43 KB on a lazy-loaded slide, not worth a lossy re-save.
+- Noted: "FRP" is already listed under Android → Software; "back glass replacement" is not in the iPhone page's diagnosis list (it only appears as an Our Works photo). Not added — the list categories are faults, and adding a new service line should be confirmed by the owner first.
+- Change: none.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
