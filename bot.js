@@ -5,6 +5,8 @@
 //  - Repair status: mobile number se seedha Supabase se (track_repairs)
 //  - Repair enquiry: model + problem puchh kar WhatsApp par message ready
 //  - 3 bhasha: English / Hindi / Punjabi (site ki chuni hui bhasha)
+//  - Bol kar baat: mic dabao, bolo; bot bol kar jawab deta hai
+//    (browser ki apni free Web Speech suvidha, koi paid API nahi)
 //  Naya jawab jodna ho to neeche INTENTS me ek entry jod dein.
 // ==========================================================
 (function () {
@@ -44,6 +46,20 @@
     open: { en: 'Chat with us', hi: 'हमसे बात करें', pa: 'ਸਾਡੇ ਨਾਲ ਗੱਲ ਕਰੋ' },
     close: { en: 'Close chat', hi: 'चैट बंद करें', pa: 'ਚੈਟ ਬੰਦ ਕਰੋ' },
     send: { en: 'Send', hi: 'भेजें', pa: 'ਭੇਜੋ' },
+    mic: { en: 'Speak your question', hi: 'बोलकर पूछें', pa: 'ਬੋਲ ਕੇ ਪੁੱਛੋ' },
+    micStop: { en: 'Stop listening', hi: 'सुनना बंद करें', pa: 'ਸੁਣਨਾ ਬੰਦ ਕਰੋ' },
+    listening: { en: 'Listening… speak now', hi: 'सुन रहा हूँ… बोलिए', pa: 'ਸੁਣ ਰਿਹਾ ਹਾਂ… ਬੋਲੋ' },
+    mute: { en: 'Stop voice replies', hi: 'आवाज़ में जवाब बंद करें', pa: 'ਆਵਾਜ਼ ਵਿੱਚ ਜਵਾਬ ਬੰਦ ਕਰੋ' },
+    micDenied: {
+      en: '🎤 Microphone permission is blocked. Please allow the mic for this site in your browser settings, or type your question.',
+      hi: '🎤 माइक की इजाज़त नहीं मिली। ब्राउज़र की सेटिंग में इस साइट के लिए माइक चालू करें, या अपना सवाल टाइप करें।',
+      pa: '🎤 ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ। ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਸੈਟਿੰਗ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਮਾਈਕ ਚਾਲੂ ਕਰੋ, ਜਾਂ ਸਵਾਲ ਟਾਈਪ ਕਰੋ।'
+    },
+    micNone: {
+      en: 'I could not hear anything. Tap the 🎤 and speak again.',
+      hi: 'कुछ सुनाई नहीं दिया। 🎤 दबाकर दोबारा बोलें।',
+      pa: 'ਕੁਝ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ। 🎤 ਦਬਾ ਕੇ ਦੁਬਾਰਾ ਬੋਲੋ।'
+    },
     hello: {
       en: 'Namaste! 🙏 I am the Shree Sawriya Solutions assistant. Ask me anything about phone repair, your repair status, prices, timings or our training courses.',
       hi: 'नमस्ते! 🙏 मैं श्री सावरिया सॉल्यूशंस का सहायक हूँ। फोन रिपेयर, आपके फोन का स्टेटस, रेट, टाइमिंग या ट्रेनिंग कोर्स — कुछ भी पूछिए।',
@@ -330,7 +346,12 @@
     '#ssb form{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(11,22,18,.08);background:#fff}' +
     '#ssb input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:99px;border:1px solid rgba(11,22,18,.18);font:16px Hind,system-ui,sans-serif;background:#F6FAF8;color:#0B1612}' +
     '#ssb input:focus{outline:2px solid #0A5A48;outline-offset:1px}' +
-    '#ssb form button{width:46px;height:46px;border:0;border-radius:50%;background:#0A5A48;color:#fff;cursor:pointer;flex:none}' +
+    '#ssb form button{width:46px;height:46px;border:0;border-radius:50%;background:#0A5A48;color:#fff;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}' +
+    '#ssb form .mic{background:#E3F1EC;color:#0A5A48}#ssb form .mic.rec{background:#D93025;color:#fff;animation:ssbPulse 1.2s infinite}' +
+    '@keyframes ssbPulse{0%{box-shadow:0 0 0 0 rgba(217,48,37,.55)}100%{box-shadow:0 0 0 14px rgba(217,48,37,0)}}' +
+    '#ssb .spk{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;flex:none}#ssb .spk.on{display:flex}' +
+    '@media (prefers-color-scheme:dark){#ssb form .mic{background:#1C3A30;color:#9FF0D4}#ssb form .mic.rec{background:#D93025;color:#fff}}' +
+    '@media (max-width:380px){#ssb .hd img{display:none}}' +
     '@media (prefers-color-scheme:dark){#ssb{background:#0E1916;color:#EEF4F1;border-color:rgba(255,255,255,.1)}#ssb .m.b,#ssb .ty{background:#18261F;border-color:rgba(255,255,255,.08)}' +
     '#ssb .ch button{background:#18261F;color:#7FE0C0;border-color:#38C29B}#ssb .ls a{background:#1C3A30;color:#9FF0D4}#ssb .ls a.wa{background:#1FA855;color:#fff}' +
     '#ssb form{background:#0E1916;border-color:rgba(255,255,255,.08)}#ssb input{background:#18261F;color:#EEF4F1;border-color:rgba(255,255,255,.18)}#ssb .rp{background:#14211C;border-color:rgba(255,255,255,.08)}#ssb .rp .c{color:#A6B9B0}}' +
@@ -377,9 +398,11 @@
     box.innerHTML =
       '<div class="hd"><img src="/logo-128.png" alt="" width="38" height="38"><div><b>' + esc(L(UI.title)) + '</b><small>' + esc(L(UI.sub)) + '</small></div>' +
       '<div class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हिं</button><button type="button" data-l="pa">ਪੰ</button></div>' +
+      '<button type="button" class="spk" aria-label="' + esc(L(UI.mute)) + '" title="' + esc(L(UI.mute)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>' +
       '<button type="button" class="x" aria-label="' + esc(L(UI.close)) + '">×</button></div>' +
       '<div class="bd" aria-live="polite"></div>' +
       '<form autocomplete="off"><input type="text" enterkeyhint="send" maxlength="300" aria-label="' + esc(L(UI.ph)) + '" placeholder="' + esc(L(UI.ph)) + '">' +
+      '<button type="button" class="mic" hidden aria-label="' + esc(L(UI.mic)) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
       '<button type="submit" aria-label="' + esc(L(UI.send)) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form>';
     document.body.appendChild(box);
 
@@ -391,8 +414,10 @@
       var v = input.value.trim();
       if (!v) return;
       input.value = '';
+      voiceMode = false;
       handle(v);
     });
+    setupVoice();
     box.querySelectorAll('.lg button').forEach(function (b) {
       if (b.getAttribute('data-l') === lang) b.classList.add('on');
       b.addEventListener('click', function () { switchLang(b.getAttribute('data-l')); });
@@ -403,6 +428,7 @@
   }
 
   function switchLang(l) {
+    stopVoice();
     lang = l;
     try { localStorage.setItem('preferredLang', l); } catch (e) {}
     if (typeof window.setLang === 'function') { try { window.setLang(l); } catch (e) {} }
@@ -411,6 +437,8 @@
     box.querySelector('.hd small').textContent = L(UI.sub);
     input.placeholder = L(UI.ph);
     btn.querySelector('.lbl').textContent = L(UI.open);
+    if (micBtn) micBtn.setAttribute('aria-label', L(UI.mic));
+    box.querySelector('.spk').setAttribute('aria-label', L(UI.mute));
     mode = null;
     bot(L(UI.hello), null, MAIN_CHIPS);
   }
@@ -431,6 +459,7 @@
       }
       if (window.matchMedia('(min-width:721px)').matches) setTimeout(function () { input.focus(); }, 50);
     } else {
+      stopVoice();
       btn.focus();
     }
   }
@@ -464,6 +493,7 @@
         m.appendChild(ls);
       }
       body.appendChild(m);
+      try { speak(html); } catch (e) {}
       if (chips && chips.length) showChips(chips);
       scroll();
     }, delay == null ? 450 : delay);
@@ -521,6 +551,7 @@
 
   function handle(text) {
     user(text);
+    text = toAsciiDigits(text);
     var digits = text.replace(/\D/g, '');
 
     // Chal rahe flow
@@ -547,9 +578,9 @@
   function startStatus() {
     mode = 'status';
     bot(L({
-      en: 'Please type the <b>10-digit mobile number</b> you gave at the shop. I’ll show all your phones’ status.',
-      hi: 'दुकान पर जो <b>10 अंकों का मोबाइल नंबर</b> लिखवाया था, वो टाइप करें। आपके सभी फोन का स्टेटस दिखा दूंगा।',
-      pa: 'ਦੁਕਾਨ ਤੇ ਜੋ <b>10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ</b> ਲਿਖਵਾਇਆ ਸੀ, ਉਹ ਟਾਈਪ ਕਰੋ। ਤੁਹਾਡੇ ਸਾਰੇ ਫ਼ੋਨਾਂ ਦਾ ਸਟੇਟਸ ਦਿਖਾ ਦੇਵਾਂਗਾ।'
+      en: 'Please type or say the <b>10-digit mobile number</b> you gave at the shop. I’ll show all your phones’ status.',
+      hi: 'दुकान पर जो <b>10 अंकों का मोबाइल नंबर</b> लिखवाया था, वो टाइप करें या बोलें। आपके सभी फोन का स्टेटस दिखा दूंगा।',
+      pa: 'ਦੁਕਾਨ ਤੇ ਜੋ <b>10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ</b> ਲਿਖਵਾਇਆ ਸੀ, ਉਹ ਟਾਈਪ ਕਰੋ ਜਾਂ ਬੋਲੋ। ਤੁਹਾਡੇ ਸਾਰੇ ਫ਼ੋਨਾਂ ਦਾ ਸਟੇਟਸ ਦਿਖਾ ਦੇਵਾਂਗਾ।'
     }));
     setTimeout(function () { input.setAttribute('inputmode', 'tel'); input.focus(); }, 500);
   }
@@ -699,6 +730,124 @@
       { href: waLink(msg), t: { en: '💬 Send on WhatsApp', hi: '💬 WhatsApp पर भेजें', pa: '💬 WhatsApp ਤੇ ਭੇਜੋ' } },
       'book', 'call'
     ], ['timing', 'status']);
+  }
+
+  // ---------- Bol kar baat (voice) ----------
+  // Sunna: SpeechRecognition (Chrome/Android/Edge/Safari). Bolna: speechSynthesis.
+  // Dono browser ki apni free suvidha hain. Jo browser support na kare,
+  // wahan mic button chhupa rehta hai aur bot pehle jaisa type karke chalta hai.
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var synth = window.speechSynthesis;
+  var VOICE_LANG = { en: 'en-IN', hi: 'hi-IN', pa: 'pa-IN' };
+  var micBtn = null, rec = null, listening = false, voiceMode = false;
+
+  function toAsciiDigits(t) {
+    return String(t).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); })
+                    .replace(/[\u0A66-\u0A6F]/g, function (c) { return String(c.charCodeAt(0) - 0x0A66); });
+  }
+
+  function setupVoice() {
+    micBtn = box.querySelector('.mic');
+    var spk = box.querySelector('.spk');
+    spk.addEventListener('click', function () { voiceMode = false; stopSpeaking(); });
+    if (!SR) return;
+    micBtn.hidden = false;
+    micBtn.addEventListener('click', function () {
+      if (listening) { try { rec.stop(); } catch (e) {} return; }
+      startListening();
+    });
+    if (synth && synth.getVoices) { synth.getVoices(); if ('onvoiceschanged' in synth) synth.onvoiceschanged = function () { synth.getVoices(); }; }
+  }
+
+  function startListening() {
+    stopSpeaking();
+    // iOS: pehli baar bolne ki ijazat isi tap se milti hai
+    if (synth && !voiceMode) { try { var u0 = new SpeechSynthesisUtterance(' '); u0.volume = 0; synth.speak(u0); } catch (e) {} }
+    voiceMode = true;
+    rec = new SR();
+    rec.lang = VOICE_LANG[lang] || 'hi-IN';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    var finalText = '', gotAny = false, errored = false;
+    rec.onstart = function () {
+      listening = true;
+      micBtn.classList.add('rec');
+      micBtn.setAttribute('aria-label', L(UI.micStop));
+      input.value = '';
+      input.placeholder = L(UI.listening);
+    };
+    rec.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+        else interim += e.results[i][0].transcript;
+      }
+      gotAny = true;
+      input.value = (finalText + interim).trim();
+    };
+    rec.onerror = function (e) {
+      errored = true;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { voiceMode = false; bot(L(UI.micDenied), null, null, 0); }
+      else if (e.error === 'no-speech') bot(L(UI.micNone), null, null, 0);
+      else if (e.error === 'language-not-supported' && rec.lang !== 'hi-IN') { bot(L(UI.micNone), null, null, 0); }
+    };
+    rec.onend = function () {
+      listening = false;
+      micBtn.classList.remove('rec');
+      micBtn.setAttribute('aria-label', L(UI.mic));
+      input.placeholder = L(UI.ph);
+      var t = (finalText || (gotAny ? input.value : '')).trim();
+      if (t) {
+        input.value = '';
+        handle(t);
+      } else if (!errored) {
+        bot(L(UI.micNone), null, null, 0);
+      }
+    };
+    try { rec.start(); } catch (e) { listening = false; }
+  }
+
+  function pickVoice(code) {
+    if (!synth || !synth.getVoices) return null;
+    var vs = synth.getVoices(), base = code.split('-')[0], i;
+    for (i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.replace('_', '-').toLowerCase() === code.toLowerCase()) return vs[i];
+    for (i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.toLowerCase().indexOf(base) === 0) return vs[i];
+    return null;
+  }
+
+  function speak(html) {
+    if (!voiceMode || !synth) return;
+    var d = document.createElement('div');
+    d.innerHTML = String(html).replace(/<br\s*\/?>/gi, '. ').replace(/<\/(div|span)>/gi, '$&. ').replace(/<(div|b|span)\b/gi, ' $&');
+    var text = (d.textContent || '')
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B50}]/gu, '')
+      .replace(/•/g, '').replace(/[“”"]/g, '').replace(/\s*–\s*/g, L({ en: ' to ', hi: ' से ', pa: ' ਤੋਂ ' }))
+      .replace(/([।:!?])\s*\./g, '$1').replace(/(\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    var code = VOICE_LANG[lang] || 'hi-IN';
+    var v = pickVoice(code);
+    // Punjabi aawaz har phone me nahi hoti; na ho to chup rehna behtar
+    if (!v && lang === 'pa') return;
+    stopSpeaking();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = v ? v.lang : code;
+    if (v) u.voice = v;
+    u.rate = lang === 'en' ? 1 : 0.95;
+    var spk = box.querySelector('.spk');
+    u.onstart = function () { spk.classList.add('on'); };
+    u.onend = u.onerror = function () { spk.classList.remove('on'); };
+    synth.speak(u);
+  }
+
+  function stopSpeaking() {
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (box) box.querySelector('.spk').classList.remove('on');
+  }
+
+  function stopVoice() {
+    if (listening && rec) { try { rec.abort(); } catch (e) {} }
+    stopSpeaking();
   }
 
   // ---------- Start ----------
