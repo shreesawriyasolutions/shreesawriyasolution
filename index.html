@@ -932,7 +932,7 @@ document.addEventListener('pointerdown', function (e) {
     box.innerHTML=d.reviews.map(function(r){
       var n=Math.max(1,Math.min(5,Math.round(r.rating||5)));
       var name=esc(r.author);
-      var who=r.authorUrl?'<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+name+'</a>':name;
+      var who=/^https:\/\//i.test(r.authorUrl||'')?'<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+name+'</a>':name;
       return '<figure class="glass"><div class="who"><span class="av">'+esc(r.author.charAt(0).toUpperCase())+'</span><div><b>'+who+'</b><small>Google Review'+(r.when?' · '+esc(r.when):'')+'</small></div></div><div class="stars" aria-label="'+n+' stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</div><blockquote>"'+esc(r.text)+'"</blockquote></figure>';
     }).join('');
     if(d.rating&&d.total){
