@@ -7,9 +7,12 @@
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
-});
+// Agar Supabase library (CDN) load na ho to bhi page chalta rahe: search par "technical problem" dikhega
+const db = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+    })
+  : null;
 
 const STATUSES = ['Received', 'Diagnosing', 'Repair in Progress', 'Waiting for Part', 'Ready for Pickup', 'Delivered'];
 const LOCALE = { en: 'en-IN', hi: 'hi-IN', pa: 'pa-IN' };
@@ -262,13 +265,22 @@ document.querySelectorAll('.lb').forEach(function (b) {
 // ---------- Search ----------
 let lastSearch = 0;
 
+// +91 / 0 ke saath paste kiya number bhi 10 digit mein badal do
+function cleanMobile(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+  if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+  return d;
+}
+
 $('mobile').addEventListener('input', function () {
-  $('mobile').value = $('mobile').value.replace(/\D/g, '');
+  const v = cleanMobile($('mobile').value);
+  if (v !== $('mobile').value) $('mobile').value = v;
 });
 
 $('trackForm').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const m = $('mobile').value.replace(/\D/g, '');
+  const m = cleanMobile($('mobile').value);
 
   if (!/^\d{10}$/.test(m)) {
     showKey('err', 'errInvalid');
@@ -282,6 +294,8 @@ $('trackForm').addEventListener('submit', async function (e) {
     return;
   }
   lastSearch = now;
+
+  if (!db) { showKey('err', 'techErr'); return; }
 
   $('goBtn').disabled = true;
   showKey('load', 'searching');

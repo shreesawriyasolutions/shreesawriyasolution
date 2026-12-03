@@ -432,6 +432,7 @@
     lang = l;
     try { localStorage.setItem('preferredLang', l); } catch (e) {}
     if (typeof window.setLang === 'function') { try { window.setLang(l); } catch (e) {} }
+    else if (typeof window.applyLang === 'function') { try { window.applyLang(l); } catch (e) {} }
     box.querySelectorAll('.lg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); });
     box.querySelector('.hd b').textContent = L(UI.title);
     box.querySelector('.hd small').textContent = L(UI.sub);
@@ -517,6 +518,7 @@
 
   function runChip(id) {
     mode = null;
+    input.removeAttribute('inputmode');
     if (id === 'status') return startStatus();
     if (id === 'repair') return startRepair(false);
     if (id === 'human') return answer(find('contact'));
@@ -559,6 +561,7 @@
       if (/^(\+?91|0)?[6-9]\d{9}$/.test(digits)) return lookup(digits.slice(-10));
       if (digits.length >= 5) return bot(L({ en: 'Please enter a valid 10-digit mobile number.', hi: 'कृपया 10 अंकों का सही मोबाइल नंबर डालें।', pa: 'ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਪਾਓ।' }));
       mode = null;
+      input.removeAttribute('inputmode');
     }
     if (mode === 'repair_model') { lead.model = text.slice(0, 80); return askProblem(); }
     if (mode === 'repair_problem') { lead.problem = text.slice(0, 200); return finishRepair(); }

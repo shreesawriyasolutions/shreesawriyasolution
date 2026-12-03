@@ -5,6 +5,10 @@
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
 
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600">Zaroori file load nahi hui. Internet check karke page refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const BUCKET = 'bills';
@@ -92,7 +96,13 @@ $('loginForm').addEventListener('submit', async function (e) {
   if (!email || !password) { toast('Please enter required information.', 'err'); return; }
 
   $('loginBtn').disabled = true;
-  const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
+  let data = null, error = null;
+  try {
+    const res = await db.auth.signInWithPassword({ email: email, password: password });
+    data = res.data; error = res.error;
+  } catch (err) {
+    error = { message: 'network ' + ((err && err.message) || '') };
+  }
   $('loginBtn').disabled = false;
 
   if (error) {
@@ -275,7 +285,9 @@ $('billForm').addEventListener('submit', async function (e) {
   const date = $('bDate').value;
   const party = $('bParty').value.trim();
   const staff = $('bStaff').value.trim();
-  const mobile = $('bMobile').value.replace(/\s/g, '');
+  let mobile = $('bMobile').value.replace(/\D/g, '');
+  if (mobile.length === 12 && mobile.indexOf('91') === 0) mobile = mobile.slice(2);
+  if (mobile.length === 11 && mobile.charAt(0) === '0') mobile = mobile.slice(1);
   const amount = $('bAmount').value;
   const billFiles = Array.from($('bFile').files);
   const idFiles = Array.from($('bIdFile').files);
@@ -297,6 +309,10 @@ $('billForm').addEventListener('submit', async function (e) {
     toast('Mobile number 10 digit ka hona chahiye.', 'err');
     return;
   }
+  if (amount !== '' && (isNaN(Number(amount)) || Number(amount) < 0)) {
+    toast('Amount sahi daalo (minus nahi chalega).', 'err');
+    return;
+  }
 
   let model = null, imei = null, work = null;
   if (unlock) {
@@ -316,6 +332,7 @@ $('billForm').addEventListener('submit', async function (e) {
   $('uploadBtn').disabled = true;
   $('uploadBtn').textContent = 'Uploading... please wait';
 
+  const uploaded = [];   // fail hone par in files ko wapas hatana hai
   try {
     const toUpload = [];
     billFiles.forEach(function (f) { toUpload.push({ file: f, kind: 'bill' }); });
@@ -326,6 +343,7 @@ $('billForm').addEventListener('submit', async function (e) {
     for (let i = 0; i < toUpload.length; i++) {
       $('uploadBtn').textContent = 'Uploading ' + (i + 1) + ' / ' + toUpload.length + ' ...';
       const p = await uploadOne(toUpload[i].file, toUpload[i].kind);
+      uploaded.push(p);
       if (toUpload[i].kind === 'id') { idPaths.push(p); } else { billPaths.push(p); }
     }
     const billPath = billPaths[0];
@@ -360,6 +378,8 @@ $('billForm').addEventListener('submit', async function (e) {
     $('bIdFile').value = '';
     if (isAdmin) loadBills();
   } catch (err) {
+    // Aadhi upload hui files storage me bekaar na padi rahein
+    if (uploaded.length) { try { await db.storage.from(BUCKET).remove(uploaded); } catch (e2) {} }
     toast(err && err.custom ? err.custom : errorMessage(err), 'err');
   }
 
@@ -395,8 +415,10 @@ $('typeCards').addEventListener('click', function (e) {
   applyType();
 });
 
+let loadToken = 0;
 async function loadBills() {
   if (!isAdmin) return;
+  const token = ++loadToken;
 
   let q = db.from('bills')
     .select('*')
@@ -428,6 +450,7 @@ async function loadBills() {
 
   // Teeno type ek saath aate hain, taaki har card ka total alag dikha sake
   const { data, error } = await q;
+  if (token !== loadToken) return;
   if (error) { toast(errorMessage(error), 'err'); return; }
   allBills = data || [];
   applyType();
@@ -558,8 +581,10 @@ function renderList() {
 }
 
 $('billsList').addEventListener('click', function (e) {
-  const viewPath = e.target.getAttribute('data-path');
-  const delId = e.target.getAttribute('data-del');
+  const b = e.target.closest('button');
+  if (!b) return;
+  const viewPath = b.getAttribute('data-path');
+  const delId = b.getAttribute('data-del');
   if (viewPath) viewFile(viewPath);
   if (delId) deleteBill(delId);
 });
@@ -642,7 +667,7 @@ $('exportBtn').addEventListener('click', function () {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   toast('CSV download ho gayi.', 'ok');
 });
 

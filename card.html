@@ -82,7 +82,7 @@ body { display: flex; align-items: center; justify-content: center; padding: 20p
     <div class="info-icon">🌐</div>
     <div class="info-text">
       <span class="info-label">Website</span>
-      <a href="https://shreesawriyasolutions.in" target="_blank">shreesawriyasolutions.in</a>
+      <a href="https://shreesawriyasolutions.in" target="_blank" rel="noopener">shreesawriyasolutions.in</a>
     </div>
   </div>
   
@@ -95,21 +95,36 @@ body { display: flex; align-items: center; justify-content: center; padding: 20p
   </div>
   
   <div class="action-buttons">
-    <a href="https://wa.me/919720076900" target="_blank" class="action-btn btn-wa">💬 WhatsApp</a>
+    <a href="https://wa.me/919720076900" target="_blank" rel="noopener" class="action-btn btn-wa">💬 WhatsApp</a>
     <a href="tel:+919720076900" class="action-btn btn-call">📞 Call</a>
   </div>
   
   <div class="qr-section">
     <p class="qr-label">Scan to Visit Website</p>
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://shreesawriyasolutions.in" alt="QR Code" class="qr-img">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://shreesawriyasolutions.in" alt="QR code for shreesawriyasolutions.in" class="qr-img" width="200" height="200" onerror="this.closest('.qr-section').hidden=true">
   </div>
   
-  <a href="https://wa.me/?text=Check%20out%20Ankush's%20digital%20card%3A%20https://shreesawriyasolutions.in/card.html" target="_blank" class="share-btn">📤 Share This Card</a>
+  <a href="#" id="saveContact" class="share-btn" style="margin-bottom:12px">👤 Save Contact</a>
+  <a href="https://wa.me/?text=Check%20out%20Ankush's%20digital%20card%3A%20https://shreesawriyasolutions.in/card.html" target="_blank" rel="noopener" class="share-btn">📤 Share This Card</a>
   
   <p class="footer-text">© 2026 Shree Sawriya Solutions</p>
   
 </div>
 
+<script>
+document.getElementById('saveContact').addEventListener('click', function (e) {
+  e.preventDefault();
+  var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:;Ankush;;;', 'FN:Ankush', 'ORG:Shree Sawriya Solutions',
+    'TITLE:Founder & Expert Technician', 'TEL;TYPE=CELL:+919720076900', 'EMAIL:support@shreesawriyasolutions.in',
+    'URL:https://shreesawriyasolutions.in', 'ADR;TYPE=WORK:;;Post Office Wali Gali, Salwan Chowk;Assandh;Haryana;;India',
+    'END:VCARD'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+  a.download = 'Shree-Sawriya-Solutions.vcf';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+</script>
 <script src="diwali.js" defer></script>
 <script src="visits.js" defer></script>
 </body>

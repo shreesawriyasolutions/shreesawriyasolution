@@ -5,6 +5,10 @@
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
 
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600">Zaroori file load nahi hui. Internet check karke page refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const STATUSES = ['Received', 'Diagnosing', 'Repair in Progress', 'Waiting for Part', 'Ready for Pickup', 'Delivered', 'Returned'];
@@ -119,6 +123,14 @@ function readChips(boxId) {
   return Array.prototype.slice.call($(boxId).querySelectorAll('input:checked')).map(function (i) { return i.value; });
 }
 
+// +91 / 0 laga number bhi 10 digit mein
+function cleanMobile(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+  if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+  return d;
+}
+
 function cleanImei(v) { return String(v || '').replace(/\D/g, ''); }
 
 function warrantyLabel(days) {
@@ -160,7 +172,13 @@ $('loginForm').addEventListener('submit', async function (e) {
   if (!email || !password) { toast('Please enter required information.', 'err'); return; }
 
   $('loginBtn').disabled = true;
-  const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
+  let data = null, error = null;
+  try {
+    const res = await db.auth.signInWithPassword({ email: email, password: password });
+    data = res.data; error = res.error;
+  } catch (err) {
+    error = { message: 'network ' + ((err && err.message) || '') };
+  }
   $('loginBtn').disabled = false;
 
   if (error) {
@@ -243,8 +261,8 @@ function showApp() {
 // ==========================================================
 let hintToken = 0;
 $('rMobile').addEventListener('input', async function () {
-  const m = $('rMobile').value.replace(/\D/g, '');
-  $('rMobile').value = m;
+  const m = cleanMobile($('rMobile').value);
+  if ($('rMobile').value !== m) $('rMobile').value = m;
   const token = ++hintToken;
 
   $('rName').readOnly = false;
@@ -325,7 +343,7 @@ $('searchBox').addEventListener('input', function () {
 $('repairForm').addEventListener('submit', async function (e) {
   e.preventDefault();
 
-  const mobile = $('rMobile').value.replace(/\D/g, '');
+  const mobile = cleanMobile($('rMobile').value);
   const name = $('rName').value.trim();
   const model = $('rModel').value.trim();
   const date = $('rDate').value;
@@ -434,10 +452,12 @@ $('searchBox').addEventListener('keydown', function (e) {
   if (e.key === 'Enter') { e.preventDefault(); loadRepairs(); }
 });
 
+let loadToken = 0;
 async function loadRepairs() {
+  const token = ++loadToken;   // purani (dheemi) search nayi wali ko overwrite na kare
   const term = $('searchBox').value.trim();
   const sf = $('statusFilter').value;
-  const digits = term.replace(/\s/g, '');
+  const digits = /^[\d\s+\-]+$/.test(term) ? cleanMobile(term) : term.replace(/\s/g, '');
   const codeMatch = term.match(/^sss-?(\d{1,6})$/i);
 
   let q = db.from('repairs')
@@ -450,6 +470,7 @@ async function loadRepairs() {
 
   if (/^\d{10}$/.test(digits)) {
     const { data: c, error } = await db.from('customers').select('id').eq('mobile', digits).maybeSingle();
+    if (token !== loadToken) return;
     if (error) { toast(errorMessage(error), 'err'); return; }
     if (!c) {
       repairs = [];
@@ -469,6 +490,7 @@ async function loadRepairs() {
   }
 
   const { data, error } = await q;
+  if (token !== loadToken) return;
   if (error) { toast(errorMessage(error), 'err'); return; }
 
   let list = data || [];
@@ -559,20 +581,21 @@ function renderList() {
 }
 
 $('repairList').addEventListener('click', function (e) {
-  const act = e.target.getAttribute('data-act');
-  if (!act) return;
-  const id = e.target.getAttribute('data-id');
-  if (act === 'status') updateStatus(id);
+  const btnEl = e.target.closest('[data-act]');
+  if (!btnEl) return;
+  const act = btnEl.getAttribute('data-act');
+  const id = btnEl.getAttribute('data-id');
+  if (act === 'status') { updateStatus(id, btnEl); return; }
   if (act === 'history') toggleHistory(id);
   if (act === 'cust') {
-    $('searchBox').value = e.target.getAttribute('data-mobile');
+    $('searchBox').value = btnEl.getAttribute('data-mobile');
     loadRepairs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (act === 'lock') {
-    e.target.textContent = e.target.getAttribute('data-code');
-    e.target.removeAttribute('data-act');
-    e.target.classList.add('shown');
+    btnEl.textContent = btnEl.getAttribute('data-code');
+    btnEl.removeAttribute('data-act');
+    btnEl.classList.add('shown');
   }
   if (act === 'notify') notifyStatus(id);
   if (act === 'print') printJobsheet(id);
@@ -720,12 +743,16 @@ function sendJobsheet(id, how) {
 // ==========================================================
 //  STATUS BADALNA (Staff + Admin)
 // ==========================================================
-async function updateStatus(id) {
+async function updateStatus(id, btnEl) {
   const sel = $('st-' + id);
   if (!sel) return;
   const newStatus = sel.value;
+  const cur = repairs.find(function (x) { return x.id === id; });
+  if (cur && cur.status === newStatus) { toast('Status pehle se "' + newStatus + '" hai.', 'err'); return; }
 
+  if (btnEl) btnEl.disabled = true;   // double-click se do baar update na ho
   const { data, error } = await db.from('repairs').update({ status: newStatus }).eq('id', id).select('id');
+  if (btnEl) btnEl.disabled = false;
   if (error) { toast(errorMessage(error), 'err'); return; }
   if (!data || data.length === 0) {
     toast("You don't have permission to perform this action.", 'err');
@@ -826,6 +853,11 @@ function openEdit(id) {
   $('eAdvance').value = r.advance_paid != null ? r.advance_paid : '';
   $('eFinal').value = r.final_charge == null ? '' : r.final_charge;
   $('eWarranty').value = String(r.warranty_days || 0);
+  if ($('eWarranty').value === '' && r.warranty_days) {
+    // list mein na ho (jaise 60 din) to bhi purani value na mite
+    $('eWarranty').insertAdjacentHTML('beforeend', '<option value="' + Number(r.warranty_days) + '">' + Number(r.warranty_days) + ' din</option>');
+    $('eWarranty').value = String(r.warranty_days);
+  }
   renderChips('eAcc', ACCESSORIES, r.accessories || []);
   renderChips('eCond', CONDITIONS, r.condition_checks || []);
   $('editModal').classList.remove('hidden');
@@ -833,6 +865,9 @@ function openEdit(id) {
 
 $('editCancel').addEventListener('click', function () {
   $('editModal').classList.add('hidden');
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('editModal').classList.contains('hidden')) $('editModal').classList.add('hidden');
 });
 
 $('editForm').addEventListener('submit', async function (e) {
@@ -877,12 +912,18 @@ $('editForm').addEventListener('submit', async function (e) {
       condition_checks: readChips('eCond')
     });
   }
-  const r1 = await db.from('repairs').update(upd).eq('id', id).select('id');
-  if (r1.error) { toast(errorMessage(r1.error), 'err'); return; }
-  if (!r1.data || r1.data.length === 0) { toast("You don't have permission to perform this action.", 'err'); return; }
+  const saveBtn = $('editForm').querySelector('button[type="submit"]');
+  if (saveBtn) saveBtn.disabled = true;
+  try {
+    const r1 = await db.from('repairs').update(upd).eq('id', id).select('id');
+    if (r1.error) { toast(errorMessage(r1.error), 'err'); return; }
+    if (!r1.data || r1.data.length === 0) { toast("You don't have permission to perform this action.", 'err'); return; }
 
-  const r2 = await db.from('customers').update({ name: name }).eq('id', custId).select('id');
-  if (r2.error) { toast(errorMessage(r2.error), 'err'); return; }
+    const r2 = await db.from('customers').update({ name: name }).eq('id', custId).select('id');
+    if (r2.error) { toast(errorMessage(r2.error), 'err'); return; }
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
+  }
 
   $('editModal').classList.add('hidden');
   toast('Repair updated successfully.', 'ok');
@@ -937,7 +978,7 @@ $('exportBtn').addEventListener('click', function () {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   toast('CSV download ho gayi.', 'ok');
 });
 

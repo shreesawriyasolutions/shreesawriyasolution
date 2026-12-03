@@ -159,9 +159,9 @@
   </a>
   <a href="/" class="back-btn">← Home</a>
   <div class="lang-switcher">
-    <button onclick="setLang('en')" id="btn-en" class="lang-btn active">EN</button>
-    <button onclick="setLang('hi')" id="btn-hi" class="lang-btn">हिं</button>
-    <button onclick="setLang('pa')" id="btn-pa" class="lang-btn">ਪੰ</button>
+    <button type="button" onclick="setLang('en')" id="btn-en" class="lang-btn active">EN</button>
+    <button type="button" onclick="setLang('hi')" id="btn-hi" class="lang-btn">हिं</button>
+    <button type="button" onclick="setLang('pa')" id="btn-pa" class="lang-btn">ਪੰ</button>
   </div>
 </nav>
 
@@ -192,11 +192,11 @@
   <p class="section-sub" data-en="Fill the form and book on WhatsApp" data-hi="फॉर्म भरें और WhatsApp पर बुक करें" data-pa="ਫਾਰਮ ਭਰੋ ਅਤੇ WhatsApp 'ਤੇ ਬੁੱਕ ਕਰੋ">Fill the form and book on WhatsApp</p>
   <div class="card">
     <div class="form-group">
-      <input type="text" id="bookingName" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-hi="आपका नाम" data-placeholder-pa="ਤੁਹਾਡਾ ਨਾਮ">
-      <input type="tel" id="bookingPhone" placeholder="Mobile Number (10 digit)" data-placeholder-en="Mobile Number (10 digit)" data-placeholder-hi="मोबाइल नंबर (10 अंक)" data-placeholder-pa="ਮੋਬਾਈਲ ਨੰਬਰ (10 ਅੰਕ)" maxlength="10">
-      <input type="text" id="bookingModel" placeholder="Phone Model" data-placeholder-en="Phone Model (e.g. iPhone 12)" data-placeholder-hi="फोन मॉडल (जैसे iPhone 12)" data-placeholder-pa="ਫੋਨ ਮਾਡਲ (ਜਿਵੇਂ iPhone 12)">
-      <input type="date" id="bookingDate">
-      <select id="bookingTime">
+      <input type="text" id="bookingName" autocomplete="name" aria-label="Your Name" placeholder="Your Name" data-placeholder-en="Your Name" data-placeholder-hi="आपका नाम" data-placeholder-pa="ਤੁਹਾਡਾ ਨਾਮ">
+      <input type="tel" id="bookingPhone" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile Number (10 digit)" data-placeholder-en="Mobile Number (10 digit)" data-placeholder-hi="मोबाइल नंबर (10 अंक)" data-placeholder-pa="ਮੋਬਾਈਲ ਨੰਬਰ (10 ਅੰਕ)" maxlength="16">
+      <input type="text" id="bookingModel" aria-label="Phone Model" placeholder="Phone Model" data-placeholder-en="Phone Model (e.g. iPhone 12)" data-placeholder-hi="फोन मॉडल (जैसे iPhone 12)" data-placeholder-pa="ਫੋਨ ਮਾਡਲ (ਜਿਵੇਂ iPhone 12)">
+      <input type="date" id="bookingDate" aria-label="Booking date">
+      <select id="bookingTime" aria-label="Time slot">
         <option value="" data-en="Select Time Slot" data-hi="टाइम स्लॉट चुनें" data-pa="ਟਾਈਮ ਸਲਾਟ ਚੁਣੋ">Select Time Slot</option>
         <option value="10:00 AM – 12:00 PM">10:00 AM – 12:00 PM</option>
         <option value="12:00 PM – 02:00 PM">12:00 PM – 02:00 PM</option>
@@ -205,7 +205,7 @@
         <option value="06:00 PM – 08:00 PM">06:00 PM – 08:00 PM</option>
       </select>
     </div>
-    <button onclick="bookOnWhatsApp()" class="btn btn-green" style="margin-top:20px;" data-en="💬 Book on WhatsApp" data-hi="💬 WhatsApp पर बुक करें" data-pa="💬 WhatsApp 'ਤੇ ਬੁੱਕ ਕਰੋ">💬 Book on WhatsApp</button>
+    <button type="button" onclick="bookOnWhatsApp()" class="btn btn-green" style="margin-top:20px;" data-en="💬 Book on WhatsApp" data-hi="💬 WhatsApp पर बुक करें" data-pa="💬 WhatsApp 'ਤੇ ਬੁੱਕ ਕਰੋ">💬 Book on WhatsApp</button>
   </div>
 </section>
 
@@ -250,26 +250,51 @@
 
 
 <script>
+function todayIST() {
+  // YYYY-MM-DD in India time, so the date picker can't go into the past
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+function cleanPhone(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+  if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1);
+  return d;
+}
 function bookOnWhatsApp() {
   var name = document.getElementById('bookingName').value.trim();
-  var phone = document.getElementById('bookingPhone').value.trim();
+  var phone = cleanPhone(document.getElementById('bookingPhone').value);
   var model = document.getElementById('bookingModel').value.trim();
   var date = document.getElementById('bookingDate').value;
   var time = document.getElementById('bookingTime').value;
   if (!name || !phone || !date || !time) { alert('Kripya saari details bhariye.'); return; }
-  if (phone.length !== 10 || isNaN(phone)) { alert('Kripya 10-digit ka sahi mobile number daaliye.'); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { alert('Kripya 10-digit ka sahi mobile number daaliye.'); return; }
+  var today = todayIST();
+  if (date < today) { alert('Kripya aaj ya aage ki date chuniye.'); return; }
+  if (date === today) {
+    var endHour = parseInt((time.split('–')[1] || '').trim(), 10);
+    var pm = /PM\s*$/.test(time);
+    if (pm && endHour < 12) endHour += 12;
+    var nowHour = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24;
+    if (!isNaN(endHour) && nowHour >= endHour) { alert('Ye time slot aaj ke liye nikal chuka hai. Kripya agla slot ya kal ki date chuniye.'); return; }
+  }
+  var shown = date.split('-').reverse().join('/');
   var message = "🔧 *FREE Phone Diagnosis Booking*\n\n👤 Naam: " + name + "\n📱 Mobile: " + phone + "\n";
   if (model) message += "📞 Phone Model: " + model + "\n";
-  message += "📅 Date: " + date + "\n⏰ Time Slot: " + time + "\n\nKripya meri booking confirm kijiye.";
+  message += "📅 Date: " + shown + "\n⏰ Time Slot: " + time + "\n\nKripya meri booking confirm kijiye.";
   var url = "https://wa.me/919720076900?text=" + encodeURIComponent(message);
-  window.open(url, '_blank');
+  var w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
 }
+(function () {
+  var d = document.getElementById('bookingDate');
+  if (d) { d.min = todayIST(); if (!d.value) d.value = d.min; }
+})();
 
 function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });
   var btn = document.getElementById('btn-' + lang);
   if (btn) btn.classList.add('active');
-  localStorage.setItem('preferredLang', lang);
+  try { localStorage.setItem('preferredLang', lang); } catch (e) {}
   translatePage(lang);
 }
 
@@ -296,7 +321,8 @@ function translatePage(lang) {
 }
 
 window.addEventListener('DOMContentLoaded', function() {
-  var savedLang = localStorage.getItem('preferredLang') || 'en';
+  var savedLang = 'en';
+  try { savedLang = localStorage.getItem('preferredLang') || 'en'; } catch (e) {}
   document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });
   var btn = document.getElementById('btn-' + savedLang);
   if (btn) btn.classList.add('active');

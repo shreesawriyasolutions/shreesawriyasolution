@@ -471,7 +471,7 @@ footer{padding:36px 0 18px}
         <h2 data-en="Check your repair status" data-hi="रिपेयर स्टेटस जाँचें" data-pa="ਰਿਪੇਅਰ ਦੀ ਸਥਿਤੀ ਵੇਖੋ">Check your repair status</h2>
         <form class="status" id="statusForm" novalidate>
           <label class="sr-only" for="phoneInput">Mobile number</label>
-          <input type="tel" id="phoneInput" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[0-9]{10}"
+          <input type="tel" id="phoneInput" inputmode="numeric" autocomplete="tel-national" maxlength="16"
             placeholder="Enter 10-digit mobile number"
             data-placeholder-en="Enter 10-digit mobile number"
             data-placeholder-hi="10-अंकों का मोबाइल नंबर डालें"
@@ -824,7 +824,9 @@ function renderOpen() {
 /* ============ REPAIR STATUS CHECK ============ */
 document.getElementById('statusForm').addEventListener('submit', function (e) {
   e.preventDefault();
-  var phone = document.getElementById('phoneInput').value.trim();
+  var phone = document.getElementById('phoneInput').value.replace(/\D/g, '');
+  if (phone.length === 12 && phone.indexOf('91') === 0) phone = phone.slice(2);
+  if (phone.length === 11 && phone.charAt(0) === '0') phone = phone.slice(1);
   var out = document.getElementById('statusResult');
   if (!/^\d{10}$/.test(phone)) {
     out.innerHTML = '<div class="status-msg">Kripya 10-digit ka sahi mobile number daaliye.</div>';
@@ -929,10 +931,12 @@ document.addEventListener('pointerdown', function (e) {
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   fetch('google-reviews.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!d.reviews||!d.reviews.length) return;
-    box.innerHTML=d.reviews.map(function(r){
+    var list=d.reviews.filter(function(r){return r&&r.author&&r.text;});
+    if(!list.length) return;
+    box.innerHTML=list.map(function(r){
       var n=Math.max(1,Math.min(5,Math.round(r.rating||5)));
       var name=esc(r.author);
-      var who=r.authorUrl?'<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+name+'</a>':name;
+      var who=/^https:\/\//.test(r.authorUrl||'')?'<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+name+'</a>':name;
       return '<figure class="glass"><div class="who"><span class="av">'+esc(r.author.charAt(0).toUpperCase())+'</span><div><b>'+who+'</b><small>Google Review'+(r.when?' · '+esc(r.when):'')+'</small></div></div><div class="stars" aria-label="'+n+' stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</div><blockquote>"'+esc(r.text)+'"</blockquote></figure>';
     }).join('');
     if(d.rating&&d.total){

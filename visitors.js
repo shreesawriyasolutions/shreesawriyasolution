@@ -1,6 +1,10 @@
 // Website Visitors - sirf Admin ke liye
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600">Zaroori file load nahi hui. Internet check karke page refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function $(id) { return document.getElementById(id); }
@@ -24,9 +28,15 @@ function fmtDT(s) {
 $('loginForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   $('loginBtn').disabled = true;
-  const { data, error } = await db.auth.signInWithPassword({
-    email: $('loginEmail').value.trim(), password: $('loginPassword').value
-  });
+  let data = null, error = null;
+  try {
+    const res = await db.auth.signInWithPassword({
+      email: $('loginEmail').value.trim(), password: $('loginPassword').value
+    });
+    data = res.data; error = res.error;
+  } catch (err) {
+    error = { message: 'network ' + ((err && err.message) || '') };
+  }
   $('loginBtn').disabled = false;
   if (error) { toast('Login failed.', 'err'); return; }
   const ok = await checkAdmin(data.user.id);

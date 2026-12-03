@@ -5,6 +5,10 @@
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
 
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600">Zaroori file load nahi hui. Internet check karke page refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- Chhote helper functions ----------
@@ -83,7 +87,13 @@ $('loginForm').addEventListener('submit', async function (e) {
   if (!email || !password) { toast('Please enter required information.', 'err'); return; }
 
   $('loginBtn').disabled = true;
-  const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
+  let data = null, error = null;
+  try {
+    const res = await db.auth.signInWithPassword({ email: email, password: password });
+    data = res.data; error = res.error;
+  } catch (err) {
+    error = { message: 'network ' + ((err && err.message) || '') };
+  }
   $('loginBtn').disabled = false;
 
   if (error) {
@@ -199,8 +209,10 @@ $('searchBox').addEventListener('input', renderList);
 // ==========================================================
 //  ENTRIES LOAD
 // ==========================================================
+let loadToken = 0;
 async function loadEntries() {
   if (!canView) return;
+  const token = ++loadToken;   // jaldi-jaldi filter badalne par purana result naye ko na mitaye
 
   let q = db.from('sales_entries')
     .select('*')
@@ -230,12 +242,14 @@ async function loadEntries() {
   $('periodLabel').textContent = label;
 
   const { data, error } = await q;
+  if (token !== loadToken) return;
   if (error) {
     toast(errorMessage(error), 'err');
     return;
   }
   entries = data || [];
   await loadEntryParts();
+  if (token !== loadToken) return;
   renderTotals();
   renderList();
 }
@@ -297,7 +311,7 @@ $('exportBtn').addEventListener('click', function () {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   toast('CSV download ho gayi.', 'ok');
 });
 
@@ -436,6 +450,9 @@ function openEdit(id) {
 $('editCancel').addEventListener('click', function () {
   $('editModal').classList.add('hidden');
 });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('editModal').classList.contains('hidden')) $('editModal').classList.add('hidden');
+});
 
 $('editForm').addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -451,7 +468,13 @@ $('editForm').addEventListener('submit', async function (e) {
     toast('Please enter required information.', 'err');
     return;
   }
+  if (Number(amount) < 0 || Number(expense) < 0 || isNaN(Number(amount)) || isNaN(Number(expense))) {
+    toast('Please enter required information.', 'err');
+    return;
+  }
 
+  const saveBtn = $('editForm').querySelector('button[type="submit"]');
+  if (saveBtn) saveBtn.disabled = true;
   const { data, error } = await db.from('sales_entries').update({
     entry_date: date,
     sale_description: work,
@@ -462,6 +485,7 @@ $('editForm').addEventListener('submit', async function (e) {
     staff_name: staff,
     notes: $('eNotes').value.trim() || null
   }).eq('id', id).select();
+  if (saveBtn) saveBtn.disabled = false;
 
   if (error) { toast(errorMessage(error), 'err'); return; }
   if (!data || data.length === 0) {
@@ -543,6 +567,7 @@ function pickPart() {
   const already = chosenParts.find(function (p) { return p.item.id === it.id; });
   if (already) {
     if (already.qty < it.quantity) already.qty++;
+    else toast('Stock me sirf ' + it.quantity + ' pcs hain.', 'err');
   } else {
     chosenParts.push({ item: it, qty: 1 });
   }

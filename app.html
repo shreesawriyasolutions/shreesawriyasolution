@@ -279,6 +279,10 @@ button.card:hover{border-color:rgba(201,162,74,.55)}
 // ==========================================================
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600;position:relative;z-index:99">Zaroori file load nahi hui. Internet check karke app refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const BUCKET = 'bills';
 const SITE = 'https://shreesawriyasolutions.in';
@@ -319,6 +323,8 @@ const $ = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n=parseFloat(v); return isFinite(n)?n:0; };
 const numOrNull = v => (v===''||v==null)?null:Number(v);
+// +91 / 0 laga number bhi 10 digit mein
+const cleanMobile = v => { let d=String(v||'').replace(/\D/g,''); if(d.length===12&&d.startsWith('91')) d=d.slice(2); if(d.length===11&&d[0]==='0') d=d.slice(1); return d; };
 const clean = v => { v=String(v==null?'':v).trim(); return v||null; };
 const inr = n => '₹'+Math.round(num(n)).toLocaleString('en-IN');
 const pad = n => String(n).padStart(2,'0');
@@ -366,7 +372,9 @@ async function loadProfile(uid){
 $('#loginForm').addEventListener('submit', async e=>{
   e.preventDefault();
   const btn=$('#loginBtn'); btn.disabled=true; btn.textContent='Login ho raha hai...';
-  const {data,error}=await db.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value});
+  let data=null, error=null;
+  try{ ({data,error}=await db.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value})); }
+  catch(err){ error={message:'fetch '+((err&&err.message)||'')}; }
   btn.disabled=false; btn.textContent='Login';
   if(error){ toast(((error.message||'').toLowerCase().includes('fetch'))?'Internet check karein.':'Email ya password galat hai.','err'); return; }
   S.user=data.user;
@@ -491,7 +499,7 @@ function repairForm(r){
   openSheet(r?`Edit ${esc(r.repair_code)}`:'Naya repair', `
   <form class="form" id="repairForm">
     ${r?`<div class="note">Customer: <b>${esc(c.name)}</b> · ${esc(c.mobile)} (customer badla nahi ja sakta)</div>`:`
-    <div class="frow"><div class="f"><label for="rMobile">Customer mobile *</label><input id="rMobile" inputmode="numeric" maxlength="10" required placeholder="10 digit"><small id="rCustHint"></small></div>
+    <div class="frow"><div class="f"><label for="rMobile">Customer mobile *</label><input id="rMobile" inputmode="numeric" maxlength="16" required placeholder="10 digit"><small id="rCustHint"></small></div>
     <div class="f"><label for="rName">Customer naam *</label><input id="rName" required></div></div>`}
     <div class="frow"><div class="f"><label for="rModel">Phone model *</label><input id="rModel" required value="${esc(e.device_model)}" placeholder="Jaise: Redmi Note 12"></div>
     <div class="f"><label for="rImei">IMEI</label><input id="rImei" inputmode="numeric" maxlength="16" value="${esc(e.imei)}"></div></div>
@@ -512,7 +520,7 @@ function repairForm(r){
   </form>`, ()=>{
     if(!r){
       $('#rMobile').addEventListener('input', async ev=>{
-        const m=ev.target.value.replace(/\D/g,''); ev.target.value=m; $('#rCustHint').textContent='';
+        const m=cleanMobile(ev.target.value); if(ev.target.value!==m) ev.target.value=m; $('#rCustHint').textContent='';
         if(m.length!==10) return;
         const {data}=await db.from('customers').select('name').eq('mobile',m).maybeSingle();
         if(data){ $('#rName').value=data.name; $('#rCustHint').textContent='Purana customer: '+data.name; }
@@ -535,12 +543,14 @@ function repairForm(r){
         const ok=await run(btn,()=>q(db.from('repairs').update(o).eq('id',r.id).select('id')).then(d=>{ if(!d.length) throw {custom:'Sirf Admin edit kar sakta hai.'}; }),'Repair update ho gaya');
         if(ok){ await reload('repairs'); openRepair(r.id); }
       } else {
-        const mobile=$('#rMobile').value.replace(/\D/g,''), name=$('#rName').value.trim();
+        const mobile=cleanMobile($('#rMobile').value), name=$('#rName').value.trim();
         if(!/^\d{10}$/.test(mobile)){ toast('Mobile number 10 digit ka hona chahiye.','err'); return; }
         o.status=$('#rStatus').value;
         const row=await run(btn, async()=>{
           const cust=await q(db.rpc('add_customer_or_get',{p_mobile:mobile,p_name:name}));
-          o.customer_id=cust[0].out_customer_id;
+          const c0=Array.isArray(cust)?cust[0]:cust;
+          if(!c0||!c0.out_customer_id) throw {custom:'Customer save nahi hua. Dobara try karein.'};
+          o.customer_id=c0.out_customer_id;
           return (await q(db.from('repairs').insert(o).select('id, repair_code')))[0];
         });
         if(row){ toast('Repair '+row.repair_code+' ban gaya'); await reload('repairs'); openRepair(row.id); }
@@ -703,7 +713,7 @@ function billForm(){
     <div class="frow"><div class="f"><label for="bType">Bill type</label><select id="bType">${BILL_TYPES.map(t=>`<option value="${esc(t.v)}">${esc(t.l)}</option>`).join('')}</select></div>
     <div class="f"><label for="bDate">Date</label><input id="bDate" type="date" value="${today()}"></div></div>
     <div class="frow"><div class="f"><label for="bParty" id="bPartyL">Supplier / party naam *</label><input id="bParty" required></div>
-    <div class="f"><label for="bMobile">Mobile</label><input id="bMobile" inputmode="numeric" maxlength="10"></div></div>
+    <div class="f"><label for="bMobile">Mobile</label><input id="bMobile" inputmode="numeric" maxlength="16"></div></div>
     <div id="unlockBox" class="form" hidden>
       <div class="frow"><div class="f"><label for="bModel">Phone model *</label><input id="bModel"></div>
       <div class="f"><label for="bImei">IMEI (15 digit) *</label><input id="bImei" inputmode="numeric" maxlength="15"></div></div>
@@ -720,7 +730,7 @@ function billForm(){
     $('#bType').addEventListener('change',upd); upd();
     $('#billForm').addEventListener('submit', async ev=>{
       ev.preventDefault();
-      const type=$('#bType').value, unlock=type==='Unlocking Job', mobile=$('#bMobile').value.replace(/\s/g,'');
+      const type=$('#bType').value, unlock=type==='Unlocking Job', mobile=cleanMobile($('#bMobile').value);
       const billFiles=[...$('#bFile').files], idFiles=unlock?[...$('#bIdFile').files]:[];
       if(!billFiles.length){ toast('Bill ki photo ya PDF chuniye.','err'); return; }
       if(billFiles.length>10){ toast('Maximum 10 bill files.','err'); return; }
@@ -733,10 +743,16 @@ function billForm(){
       const ok=await run(btn, async()=>{
         const items=billFiles.map(f=>({f,k:'bill'})).concat(idFiles.map(f=>({f,k:'id'})));
         const bp=[], ip=[];
+        try{
         for(let i=0;i<items.length;i++){ btn.textContent='Uploading '+(i+1)+' / '+items.length+'...'; const p=await uploadOne(items[i].f,items[i].k); (items[i].k==='id'?ip:bp).push(p); }
         await q(db.from('bills').insert({ bill_date:$('#bDate').value||today(), bill_type:type, party_name:$('#bParty').value.trim(), mobile_number:mobile||null,
           phone_model:model, imei, work_type:work, amount:numOrNull($('#bAmount').value), notes:clean($('#bNotes').value),
           bill_file_path:bp[0], id_file_path:ip[0]||null, extra_file_paths:bp.slice(1).concat(ip.slice(1)), uploaded_by_name:$('#bStaff').value.trim() }));
+        }catch(err){
+          // aadhi upload hui files storage me bekaar na padi rahein
+          const done=bp.concat(ip); if(done.length){ try{ await db.storage.from(BUCKET).remove(done); }catch(e2){} }
+          throw err;
+        }
       },'Bill upload ho gaya');
       btn.textContent='Upload karo';
       if(ok){ closeSheet(); reload('bills'); }
@@ -938,7 +954,7 @@ function csvCell(v){ let s=String(v==null?'':v); if(/^[=+\-@]/.test(s)) s="'"+s;
 function downloadCsv(name,head,rows){
   const csv='﻿'+[head.map(csvCell).join(',')].concat(rows.map(r=>r.map(csvCell).join(','))).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})), a=document.createElement('a');
-  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast('CSV download ho gayi');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000); toast('CSV download ho gayi');
 }
 
 /* ---------- sheet + events ---------- */

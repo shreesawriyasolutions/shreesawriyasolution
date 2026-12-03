@@ -8,6 +8,10 @@
 const SUPABASE_URL = 'https://bwldelmfkcynfvbqcneb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GKmljKQOjWzJ54FdZVPk_g_auEFS9VG';
 
+if (!window.supabase || !window.supabase.createClient) {
+  document.body.insertAdjacentHTML('afterbegin', '<div style="background:#b91c1c;color:#fff;padding:14px;text-align:center;font-weight:600">Zaroori file load nahi hui. Internet check karke page refresh karein.</div>');
+  throw new Error('supabase-js load nahi hua');
+}
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // ---------- Helpers ----------
@@ -40,7 +44,11 @@ function money(n) {
 
 function norm(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
 function clean(s) { const v = String(s || '').trim().replace(/\s+/g, ' '); return v === '' ? null : v; }
-function numOrNull(v) { return v === '' || v == null ? null : Number(v); }
+function numOrNull(v) {
+  if (v === '' || v == null) return null;
+  const n = Number(v);
+  return isNaN(n) || n < 0 ? null : n;   // galat / minus rate save na ho
+}
 
 let toastTimer = null;
 function toast(msg, type) {
@@ -110,7 +118,13 @@ $('loginForm').addEventListener('submit', async function (e) {
   if (!email || !password) { toast('Email aur password daalo.', 'err'); return; }
 
   $('loginBtn').disabled = true;
-  const { data, error } = await db.auth.signInWithPassword({ email: email, password: password });
+  let data = null, error = null;
+  try {
+    const res = await db.auth.signInWithPassword({ email: email, password: password });
+    data = res.data; error = res.error;
+  } catch (err) {
+    error = { message: 'network ' + ((err && err.message) || '') };
+  }
   $('loginBtn').disabled = false;
 
   if (error) {
@@ -397,6 +411,8 @@ $('qtyForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   const n = parseInt($('qNum').value, 10);
   if (!qtyMode || isNaN(n) || n < 1) { toast('Sahi number daalo.', 'err'); return; }
+  const cur = items.find(function (x) { return x.id === qtyMode.id; });
+  if (qtyMode.sign < 0 && cur && n > cur.quantity) { toast('Stock me sirf ' + cur.quantity + ' pcs hain.', 'err'); return; }
   $('qSave').disabled = true;
   const { error } = await db.rpc('adjust_stock', {
     p_item_id: qtyMode.id, p_change: qtyMode.sign * n, p_reason: $('qReason').value, p_note: clean($('qNote').value)
@@ -436,6 +452,10 @@ async function openHistory(id) {
 }
 
 $('histClose').addEventListener('click', function () { $('histModal').classList.add('hidden'); });
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  ['qtyModal', 'histModal', 'editModal'].forEach(function (id) { if ($(id)) $(id).classList.add('hidden'); });
+});
 
 // ==========================================================
 //  EDIT / DELETE (Admin only — database bhi check karta hai)
@@ -467,6 +487,8 @@ $('editForm').addEventListener('submit', async function (e) {
   const qty = parseInt($('eQty').value, 10);
   if (!product || isNaN(qty) || qty < 0) { toast('Product name aur quantity daalo.', 'err'); return; }
 
+  const saveBtn = $('editForm').querySelector('button[type="submit"]');
+  if (saveBtn) saveBtn.disabled = true;
   const { data, error } = await db.from('stock_items').update({
     product_name: product,
     category: $('eCategory').value,
@@ -481,6 +503,7 @@ $('editForm').addEventListener('submit', async function (e) {
     notes: clean($('eNotes').value),
     updated_by_name: displayName()
   }).eq('id', $('eId').value).select('id');
+  if (saveBtn) saveBtn.disabled = false;
 
   if (error) { toast(errorMessage(error), 'err'); return; }
   if (!data || !data.length) { toast('Aapko ye karne ki permission nahi hai.', 'err'); return; }
@@ -505,19 +528,23 @@ async function deleteItem(id) {
 //  CSV (Admin)
 // ==========================================================
 $('exportBtn').addEventListener('click', function () {
+  if (!isAdmin) return;
   const cols = ['product_name', 'category', 'brand', 'model', 'quantity', 'min_quantity', 'purchase_price', 'selling_price', 'supplier', 'entry_date', 'notes', 'updated_by_name', 'updated_at'];
   const lines = [cols.join(',')].concat(filtered().map(function (it) {
     return cols.map(function (c) {
-      const v = it[c] == null ? '' : String(it[c]);
-      return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      let v = it[c] == null ? '' : String(it[c]);
+      if (/^[=+\-@]/.test(v) && isNaN(Number(v))) v = "'" + v;   // Excel formula injection se bachav
+      return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
     }).join(',');
   }));
   const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'stock-' + todayStr() + '.csv';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
 });
 
 // ==========================================================
