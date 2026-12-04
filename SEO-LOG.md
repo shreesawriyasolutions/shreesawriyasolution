@@ -317,3 +317,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
+
+## 2026-12-04 – "Storage upgrade" line on the iPhone page (Storage / NAND)
+- Research: searched "iPhone storage upgrade 64GB to 256GB Karnal Haryana". Results are Apple Community threads, GSMArena news, buying guides and retailer pages (Reliance Digital, Croma, Vijay Sales, Cashify, Grest); no local shop page offers this service, so a clear line on our page can match the search.
+- Found: the owner added a real Our Works job on 2026-12-03 (iPhone 11 Pro storage upgrade 64GB → 256GB, alt text already specific), but iphone-repair.html's "Storage / NAND" card did not mention storage upgrade — only faults and "NAND replacement/repair related issues". Also checked the new Sawriya Sahayak chat bot: loaded with defer on public pages, no effect on noindex/structured data.
+- Change: one list item in the Storage / NAND card, all 3 languages: "Storage upgrade (e.g. 64GB to 256GB)" / "स्टोरेज अपग्रेड (जैसे 64GB से 256GB)" / "ਸਟੋਰੇਜ ਅਪਗ੍ਰੇਡ (ਜਿਵੇਂ 64GB ਤੋਂ 256GB)". The example is the exact job in the owner's own photo; no price, time or warranty added. Sitemap lastmod for iphone-repair.html → 2026-12-04. JSON-LD, WhatsApp buttons, switcher, reviews untouched.
+- Why: "iPhone storage upgrade" is a niche chip-level service people search for; the shop has proof of doing it, and the page now says so in text Google can read (not only in a carousel photo).
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
