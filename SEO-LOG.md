@@ -329,3 +329,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
+
+## 2026-12-05 – No site change (audit only)
+- Research: searched "mobile repairing course Karnal Haryana chip level training". Results are IndiaMART institute/category pages (Jaipur and other cities), course-info sites (Careers360, CollegeDekho, Collegedunia), Udemy and TSSC syllabus PDFs; no Assandh/Karnal training website competes. training.html already has a local title/meta (Assandh, Karnal), Course ×4 + FAQPage + Breadcrumb JSON-LD.
+- Audit: no commits since 2026-12-04; JSON-LD on all 5 public pages parses, one H1 each, no internal link to a missing file, admin pages + 404 still noindex, sitemap lastmods current.
+- Change: none — nothing clearly worthwhile without new facts/photos from the owner.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
