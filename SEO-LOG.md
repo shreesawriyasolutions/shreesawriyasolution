@@ -340,3 +340,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
+
+## 2026-12-06 – No site change
+- Research: searched "mobile phone repair Assandh Karnal water damage dead phone repair". Results are Flipkart city pages (Karnal, Panipat and others), Vijay Sales blog, Scribd, a Canadian repair chain; no Assandh/Karnal repair website competes.
+- Checked: water/liquid damage and dead-phone repair already have their own cards on iphone-repair.html and android-repair.html and are mentioned on the home page. No commits since 2026-12-05, so nothing new to audit.
+- Change: none — still waiting on owner-only facts (shop photo, map pin, PIN code, back glass service).
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
