@@ -351,3 +351,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
+
+## 2026-12-07 – No site change
+- Research: searched "mobile repair shop Assandh Kaithal Panipat battery replacement charging port". Results are Flipkart city pages (Panipat, Karnal and others), IndiaMART Panipat/Faridabad categories, ueni/odoo/Google Sites/github.io shops from other towns; no Assandh/Karnal repair website competes.
+- Checked: battery and charging-port repair are already covered on index.html, iphone-repair.html, android-repair.html and booking.html. Quick audit: JSON-LD on all 5 public pages parses, no internal link to a missing file, admin pages + 404 still noindex, sitemap.xml valid. No site commits since 2026-12-04.
+- Change: none — still waiting on owner-only facts.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
