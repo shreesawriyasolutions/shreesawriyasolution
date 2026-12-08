@@ -362,3 +362,16 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
+
+## 2026-12-08 – Accurate home page lastmod in sitemap.xml
+- Research: searched "mobile repair Jind Safidon chip level iPhone repair shop". Results are IndiaMART seller/category pages (Gurgaon and others), Flipkart city pages (Jammu, Chandigarh), github.io/Google Sites shops from other towns, job listings; no Assandh/Karnal/Jind repair website competes.
+- Audit: compared sitemap lastmod with git history. The home page still said 2026-11-02, but its visible content changed after that: 3 new Google reviews in the reviews section (2026-11-05) and the three info panels changed from h3 to h2 headings (2026-11-13). Later commits only touched head/meta, JSON-LD, alt text or added scripts (chat bot), which past entries treat as not changing lastmod. Other 4 pages: no visible text change since their lastmod.
+- Change: sitemap.xml lastmod for https://shreesawriyasolutions.in/ → 2026-11-13. No HTML changed.
+- Why: Google only trusts lastmod if it is accurate; a stale date on the most important page can slow recrawling of new content.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When the owner adds new reviews to the home page, bump the home lastmod the same day.
