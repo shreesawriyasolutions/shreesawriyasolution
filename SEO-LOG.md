@@ -375,3 +375,16 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When the owner adds new reviews to the home page, bump the home lastmod the same day.
+
+## 2026-12-09 – Home page lastmod → 2026-12-08 (review section changed)
+- Research: searched "mobile repair shop Assandh Karnal reviews". Results are Flipkart city pages (Karnal, Panipat, Faridabad), Quikr Karnal, ueni/explurger/magicpin listings and D&B profiles; no Assandh/Karnal repair website competes. Directory listings (Justdial, magicpin, IndiaMART) show up a lot, so consistent NAP on those still matters.
+- Found: commit ac0b31a (2026-12-08) removed three non-Google placeholder reviews (Rahul Sharma, Priya Verma, Amit Kumar) from the home page reviews section — a visible content change. Checked: no JSON-LD Review/aggregateRating or other file still references them. Remaining reviews on the page are the real Google ones.
+- Change: sitemap.xml lastmod for https://shreesawriyasolutions.in/ → 2026-12-08. No HTML changed. Validated: sitemap XML parses, JSON-LD on all 5 public pages parses, no internal link to a missing file.
+- Why: keeps lastmod accurate so Google recrawls the home page and drops the old review text from its cache/snippets.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
