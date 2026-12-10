@@ -388,3 +388,16 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image (currently logo.png).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-10 – No site change (audit only)
+- Research: searched "iPhone Face ID repair Karnal Assandh". Results are Apple support pages, Apple Community threads, tech news (MacRumors, iMore, Tom's Guide), Cashify and a Dutch repair shop, plus the Flipkart Karnal page; no Assandh/Karnal repair website competes. Face ID repair is already named on iphone-repair.html (title/meta, diagnosis list).
+- Audit: no site commits since 2026-12-08. JSON-LD on all 5 public pages parses, sitemap.xml valid, no internal link to a missing file, admin pages + 404 still noindex. All 5 pages have canonical, og:* and twitter:* tags.
+- Noted (not changed): twitter:card is "summary_large_image" but og/twitter image is the square 500x500 logo.png, so X/Twitter crops it. Doesn't affect Google; better fixed together with a real 16:10 shop photo than by switching to "summary" now.
+- Change: none.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
