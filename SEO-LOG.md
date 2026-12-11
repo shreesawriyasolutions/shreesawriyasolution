@@ -401,3 +401,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-11 – No site change (audit only)
+- Research: searched "mobile screen replacement Assandh Karnal shop". Results are Flipkart city pages (Karnal, Panipat, Faridabad), IndiaMART sellers, Cashify, Quikr Karnal, magicpin/ueni/explurger listings and vercel/github.io/odoo/Google Sites shops from other towns; no Assandh/Karnal repair website competes.
+- Audit: no site commits since 2026-12-08. JSON-LD on all 5 public pages parses; every img has alt + width; titles 58–78 chars, all with Assandh/Karnal; every public page links to the other 4 and back to home.
+- Change: none — on-page SEO is in good shape; next real gains need owner-only facts or off-site work (Google reviews, GBP posts/photos, directory NAP).
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
