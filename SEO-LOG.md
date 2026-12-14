@@ -437,3 +437,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-14 – No site change (audit only)
+- Research: searched "mobile repair shop Kaithal Jind battery replacement charging port". Results are Flipkart city pages (Karnal, Panipat, Faridabad and others), Google Sites/odoo/github.io shops from other towns, ueni, D&B and IndiaMART Faridabad; no Assandh/Karnal/Kaithal/Jind repair website competes. Charging-port and battery work is already named on index, iphone-repair, android-repair and booking pages.
+- Audit: no site commits since 2026-12-08. JSON-LD on all 5 public pages parses, sitemap.xml valid, no internal link to a missing file.
+- Change: none — on-page SEO is in good shape; next gains need owner-only facts or off-site work (Google reviews, GBP posts/photos, directory NAP).
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
