@@ -462,3 +462,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-16 – No site change (audit only)
+- Research: searched "mobile repair Assandh Karnal motherboard IC repair dead phone". Results are Flipkart city pages (Karnal, Panipat and others), job listings, a github.io shop from another town, IndiaMART chip-level category and foreign repair shops; no Assandh/Karnal repair website competes. Chip-level / dead-phone repair is already covered on index, iphone-repair and android-repair pages.
+- Audit: no site commits since 2026-12-08. JSON-LD on all 5 public pages parses, one H1 each, every img has alt, no internal link to a missing file, robots.txt points to the sitemap. Re-checked sitemap lastmods against git history: booking.html's only later changes (2026-11-13 hi/pa FAQ translations, 2026-11-18 mobile.css link, 2026-12-03 chat bot script) don't change the default English content, so 2026-11-02 stays. The "Storage upgrade" line (2026-12-04) is covered by the existing "Storage / NAND" item in the iPhone OfferCatalog.
+- Change: none. On-page SEO has been stable for over a week; remaining gains are owner-only facts or off-site work.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
