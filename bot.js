@@ -292,6 +292,82 @@
     }
   ];
 
+  // ---------- Bolne wale jawab (natural, baatcheet jaise) ----------
+  // Likhe hue jawab me list, pata, button hote hain; bolne me wo ajeeb lagta hai.
+  // Isliye yahan wahi baat chhote, seedhe shabdon me hai.
+  var SAY = {
+    greet: {
+      en: 'Namaste! This is Shree Sawriya Solutions. Tell me, how can I help you?',
+      hi: 'नमस्ते! मैं श्री सावरिया सॉल्यूशंस से बोल रहा हूँ। बताइए, आपकी क्या मदद करूँ?',
+      pa: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਸ਼੍ਰੀ ਸਾਵਰਿਆ ਸੋਲਿਊਸ਼ਨਜ਼ ਤੋਂ ਬੋਲ ਰਿਹਾ ਹਾਂ। ਦੱਸੋ, ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰਾਂ?'
+    },
+    timing: {
+      en: 'We are open every day, from 9 in the morning till 8 at night. Sundays too. You will find us at Salwan Chowk, in Assandh.',
+      hi: 'दुकान रोज़ सुबह नौ बजे से रात आठ बजे तक खुली रहती है, रविवार को भी। हम असंध में, सालवन चौक पर हैं।',
+      pa: 'ਦੁਕਾਨ ਰੋਜ਼ ਸਵੇਰੇ ਨੌਂ ਵਜੇ ਤੋਂ ਰਾਤ ਅੱਠ ਵਜੇ ਤੱਕ ਖੁੱਲ੍ਹੀ ਰਹਿੰਦੀ ਹੈ, ਐਤਵਾਰ ਨੂੰ ਵੀ। ਅਸੀਂ ਅਸੰਧ ਵਿੱਚ, ਸਾਲਵਨ ਚੌਕ ਤੇ ਹਾਂ।'
+    },
+    address: {
+      en: 'We are in Post Office Wali Gali, at Salwan Chowk, Assandh. Tap the map button below for directions.',
+      hi: 'हम असंध में, सालवन चौक पर, पोस्ट ऑफिस वाली गली में हैं। रास्ते के लिए नीचे मैप वाला बटन दबाइए।',
+      pa: 'ਅਸੀਂ ਅਸੰਧ ਵਿੱਚ, ਸਾਲਵਨ ਚੌਕ ਤੇ, ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ ਵਿੱਚ ਹਾਂ। ਰਸਤੇ ਲਈ ਹੇਠਾਂ ਮੈਪ ਵਾਲਾ ਬਟਨ ਦਬਾਓ।'
+    },
+    diagnosis: {
+      en: 'Yes, checking your phone is completely free. You pay only if you decide to get it repaired.',
+      hi: 'जी हाँ, फोन की जांच बिल्कुल फ्री है। पैसे तभी लगते हैं, जब आप रिपेयर करवाना चाहें।',
+      pa: 'ਜੀ ਹਾਂ, ਫ਼ੋਨ ਦੀ ਜਾਂਚ ਬਿਲਕੁਲ ਫ੍ਰੀ ਹੈ। ਪੈਸੇ ਤਾਂ ਹੀ ਲੱਗਦੇ ਹਨ, ਜੇ ਤੁਸੀਂ ਰਿਪੇਅਰ ਕਰਵਾਉਣਾ ਚਾਹੋ।'
+    },
+    iphone: {
+      en: 'Yes, we repair all kinds of iPhone problems. Screen, battery, charging, Face ID, back glass, even dead phones. And the checkup is free.',
+      hi: 'जी हाँ, आईफोन का हर तरह का काम होता है। स्क्रीन, बैटरी, चार्जिंग, फेस आईडी, बैक ग्लास, और डेड फोन भी। जांच फ्री है।',
+      pa: 'ਜੀ ਹਾਂ, ਆਈਫ਼ੋਨ ਦਾ ਹਰ ਤਰ੍ਹਾਂ ਦਾ ਕੰਮ ਹੁੰਦਾ ਹੈ। ਸਕਰੀਨ, ਬੈਟਰੀ, ਚਾਰਜਿੰਗ, ਫ਼ੇਸ ਆਈਡੀ, ਬੈਕ ਗਲਾਸ, ਅਤੇ ਡੈੱਡ ਫ਼ੋਨ ਵੀ। ਜਾਂਚ ਫ੍ਰੀ ਹੈ।'
+    },
+    android: {
+      en: 'Yes, we fix phones of every brand. Samsung, Vivo, Oppo, Redmi, OnePlus, all of them. Display, battery, charging, or a dead phone. The checkup is free.',
+      hi: 'जी हाँ, हर कंपनी का फोन ठीक होता है। सैमसंग, वीवो, ओप्पो, रेडमी, वनप्लस, सब। डिस्प्ले हो, बैटरी हो, चार्जिंग हो, या फोन डेड हो। जांच फ्री है।',
+      pa: 'ਜੀ ਹਾਂ, ਹਰ ਕੰਪਨੀ ਦਾ ਫ਼ੋਨ ਠੀਕ ਹੁੰਦਾ ਹੈ। ਸੈਮਸੰਗ, ਵੀਵੋ, ਓਪੋ, ਰੈੱਡਮੀ, ਵਨਪਲੱਸ, ਸਾਰੇ। ਡਿਸਪਲੇ, ਬੈਟਰੀ, ਚਾਰਜਿੰਗ, ਜਾਂ ਫ਼ੋਨ ਡੈੱਡ ਹੋਵੇ। ਜਾਂਚ ਫ੍ਰੀ ਹੈ।'
+    },
+    chip: {
+      en: 'Dead phones and water damaged phones can be fixed too. Just one thing, please do not charge a wet phone. Bring it to us as soon as you can.',
+      hi: 'डेड फोन या पानी में गिरा फोन भी ठीक हो जाता है। बस एक बात, पानी वाले फोन को चार्ज मत कीजिए। जितनी जल्दी हो सके, दुकान पर ले आइए।',
+      pa: 'ਡੈੱਡ ਫ਼ੋਨ ਜਾਂ ਪਾਣੀ ਵਿੱਚ ਡਿੱਗਿਆ ਫ਼ੋਨ ਵੀ ਠੀਕ ਹੋ ਜਾਂਦਾ ਹੈ। ਬੱਸ ਇੱਕ ਗੱਲ, ਗਿੱਲੇ ਫ਼ੋਨ ਨੂੰ ਚਾਰਜ ਨਾ ਕਰੋ। ਜਿੰਨੀ ਜਲਦੀ ਹੋ ਸਕੇ, ਦੁਕਾਨ ਤੇ ਲੈ ਆਓ।'
+    },
+    course: {
+      en: 'We have four courses. Basic, Android, iPhone hardware, and advanced chip level. All of them are practical, and you get a certificate. For fees and batch timings, tap the WhatsApp button below.',
+      hi: 'हमारे पास चार कोर्स हैं। बेसिक, एंड्रॉयड, आईफोन हार्डवेयर, और एडवांस चिप लेवल। सब प्रैक्टिकल हैं, और सर्टिफिकेट भी मिलता है। फीस और बैच का टाइम जानने के लिए नीचे WhatsApp वाला बटन दबाइए।',
+      pa: 'ਸਾਡੇ ਕੋਲ ਚਾਰ ਕੋਰਸ ਹਨ। ਬੇਸਿਕ, ਐਂਡਰਾਇਡ, ਆਈਫ਼ੋਨ ਹਾਰਡਵੇਅਰ, ਅਤੇ ਐਡਵਾਂਸ ਚਿੱਪ ਲੈਵਲ। ਸਾਰੇ ਪ੍ਰੈਕਟੀਕਲ ਹਨ, ਅਤੇ ਸਰਟੀਫ਼ਿਕੇਟ ਵੀ ਮਿਲਦਾ ਹੈ। ਫ਼ੀਸ ਅਤੇ ਬੈਚ ਦੇ ਸਮੇਂ ਲਈ ਹੇਠਾਂ WhatsApp ਵਾਲਾ ਬਟਨ ਦਬਾਓ।'
+    },
+    secondhand: {
+      en: 'Yes, we sell checked second hand phones with warranty. The stock changes daily, so send us your model and budget on WhatsApp.',
+      hi: 'जी हाँ, चेक किए हुए सेकंड हैंड फोन वारंटी के साथ मिलते हैं। स्टॉक रोज़ बदलता है, तो अपना मॉडल और बजट WhatsApp पर भेज दीजिए।',
+      pa: 'ਜੀ ਹਾਂ, ਚੈੱਕ ਕੀਤੇ ਸੈਕੰਡ ਹੈਂਡ ਫ਼ੋਨ ਵਾਰੰਟੀ ਨਾਲ ਮਿਲਦੇ ਹਨ। ਸਟਾਕ ਰੋਜ਼ ਬਦਲਦਾ ਹੈ, ਤਾਂ ਆਪਣਾ ਮਾਡਲ ਅਤੇ ਬਜਟ WhatsApp ਤੇ ਭੇਜ ਦਿਓ।'
+    },
+    delivery: {
+      en: 'Yes, after the repair we can deliver the phone to your home. It is just 150 rupees, within Assandh and 5 kilometres around, on the same day.',
+      hi: 'जी हाँ, रिपेयर के बाद फोन घर तक पहुँचा देते हैं। सिर्फ़ डेढ़ सौ रुपये में, असंध और पाँच किलोमीटर तक, उसी दिन।',
+      pa: 'ਜੀ ਹਾਂ, ਰਿਪੇਅਰ ਤੋਂ ਬਾਅਦ ਫ਼ੋਨ ਘਰ ਤੱਕ ਪਹੁੰਚਾ ਦਿੰਦੇ ਹਾਂ। ਸਿਰਫ਼ ਡੇਢ ਸੌ ਰੁਪਏ ਵਿੱਚ, ਅਸੰਧ ਅਤੇ ਪੰਜ ਕਿਲੋਮੀਟਰ ਤੱਕ, ਉਸੇ ਦਿਨ।'
+    },
+    contact: {
+      en: 'Sure. To talk to Ankush directly, tap the call or WhatsApp button below.',
+      hi: 'ज़रूर। अंकुश जी से सीधे बात करने के लिए नीचे कॉल या WhatsApp वाला बटन दबाइए।',
+      pa: 'ਜ਼ਰੂਰ। ਅੰਕੁਸ਼ ਜੀ ਨਾਲ ਸਿੱਧੀ ਗੱਲ ਕਰਨ ਲਈ ਹੇਠਾਂ ਕਾਲ ਜਾਂ WhatsApp ਵਾਲਾ ਬਟਨ ਦਬਾਓ।'
+    },
+    services: {
+      en: 'We repair both iPhones and Android phones, right down to chip level. We also sell second hand phones and accessories, deliver to your home, and teach repairing courses. And the checkup is always free.',
+      hi: 'हम आईफोन और एंड्रॉयड, दोनों का रिपेयर करते हैं, चिप लेवल तक। साथ में सेकंड हैंड फोन, एक्सेसरीज़, घर तक डिलीवरी, और रिपेयरिंग की ट्रेनिंग भी। और जांच हमेशा फ्री है।',
+      pa: 'ਅਸੀਂ ਆਈਫ਼ੋਨ ਅਤੇ ਐਂਡਰਾਇਡ, ਦੋਵਾਂ ਦਾ ਰਿਪੇਅਰ ਕਰਦੇ ਹਾਂ, ਚਿੱਪ ਲੈਵਲ ਤੱਕ। ਨਾਲ ਹੀ ਸੈਕੰਡ ਹੈਂਡ ਫ਼ੋਨ, ਐਕਸੈਸਰੀਜ਼, ਘਰ ਤੱਕ ਡਿਲੀਵਰੀ, ਅਤੇ ਰਿਪੇਅਰਿੰਗ ਦੀ ਟ੍ਰੇਨਿੰਗ ਵੀ। ਅਤੇ ਜਾਂਚ ਹਮੇਸ਼ਾ ਫ੍ਰੀ ਹੈ।'
+    },
+    micNone: {
+      en: 'Sorry, I could not hear you. Please tap the mic and speak again.',
+      hi: 'माफ़ कीजिए, आवाज़ सुनाई नहीं दी। माइक दबाकर फिर से बोलिए।',
+      pa: 'ਮਾਫ਼ ਕਰਨਾ, ਆਵਾਜ਼ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤੀ। ਮਾਈਕ ਦਬਾ ਕੇ ਫਿਰ ਬੋਲੋ।'
+    },
+    unknown: {
+      en: 'Sorry, I did not quite get that. You can pick an option on the screen, or talk to Ankush directly.',
+      hi: 'माफ़ कीजिए, मैं ठीक से समझ नहीं पाया। स्क्रीन पर कोई विकल्प चुनिए, या सीधे अंकुश जी से बात कर लीजिए।',
+      pa: 'ਮਾਫ਼ ਕਰਨਾ, ਮੈਂ ਠੀਕ ਤਰ੍ਹਾਂ ਸਮਝ ਨਹੀਂ ਸਕਿਆ। ਸਕਰੀਨ ਤੇ ਕੋਈ ਵਿਕਲਪ ਚੁਣੋ, ਜਾਂ ਸਿੱਧੀ ਅੰਕੁਸ਼ ਜੀ ਨਾਲ ਗੱਲ ਕਰ ਲਓ।'
+    }
+  };
+
   // ---------- Links ----------
   function waLink(text) { return 'https://wa.me/' + SHOP.wa + (text ? '?text=' + encodeURIComponent(text) : ''); }
   var LINKS = {
@@ -440,7 +516,7 @@
     if (micBtn) micBtn.setAttribute('aria-label', L(UI.mic));
     box.querySelector('.spk').setAttribute('aria-label', L(UI.mute));
     mode = null;
-    bot(L(UI.hello), null, MAIN_CHIPS);
+    bot(L(UI.hello), null, MAIN_CHIPS, null, L(SAY.greet));
   }
 
   var started = false;
@@ -474,7 +550,8 @@
     scroll();
   }
 
-  function bot(html, links, chips, delay) {
+  // say = bolne ke liye alag, chhota aur baatcheet wala text (na ho to likha hua text bola jata hai)
+  function bot(html, links, chips, delay, say) {
     clearChips();
     var ty = el('div', 'ty', '<i></i><i></i><i></i>');
     body.appendChild(ty); scroll();
@@ -493,7 +570,7 @@
         m.appendChild(ls);
       }
       body.appendChild(m);
-      try { speak(html); } catch (e) {}
+      try { speak(say || html); } catch (e) {}
       if (chips && chips.length) showChips(chips);
       scroll();
     }, delay == null ? 450 : delay);
@@ -528,7 +605,7 @@
   function find(id) { for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].id === id) return INTENTS[i]; }
   function answer(it) {
     if (it.run) return it.run();
-    bot(L(it.a), it.links, it.chips || ['repair', 'status', 'human']);
+    bot(L(it.a), it.links, it.chips || ['repair', 'status', 'human'], null, SAY[it.id] && L(SAY[it.id]));
   }
 
   // ---------- Samajhna (matching) ----------
@@ -571,7 +648,7 @@
     var it = match(text);
     if (it) return answer(it);
     mode = null;
-    bot(L(UI.unknown), ['wa', 'call'], MAIN_CHIPS);
+    bot(L(UI.unknown), ['wa', 'call'], MAIN_CHIPS, null, L(SAY.unknown));
   }
 
   // ---------- Repair status ----------
@@ -655,7 +732,22 @@
       var links = ['track'];
       if (anyReady) links.push({ href: waLink('Namaste, mera phone (' + reps[0].repair_code + ') ready hai. Main lene aa raha/rahi hoon / home delivery chahiye.'), t: { en: '💬 Tell the shop', hi: '💬 दुकान को बताएं', pa: '💬 ਦੁਕਾਨ ਨੂੰ ਦੱਸੋ' } });
       else links.push('call');
-      bot(html, links, ['repair', 'timing', 'human'], 0);
+      var SAY_ST = {
+        'Received': { en: 'your {m} has reached us.', hi: 'आपका {m} हमें मिल गया है।', pa: 'ਤੁਹਾਡਾ {m} ਸਾਨੂੰ ਮਿਲ ਗਿਆ ਹੈ।' },
+        'Diagnosing': { en: 'your {m} is being checked right now.', hi: 'आपके {m} की अभी जांच चल रही है।', pa: 'ਤੁਹਾਡੇ {m} ਦੀ ਹੁਣ ਜਾਂਚ ਚੱਲ ਰਹੀ ਹੈ।' },
+        'Repair in Progress': { en: 'the repair of your {m} is going on.', hi: 'आपके {m} का रिपेयर चल रहा है।', pa: 'ਤੁਹਾਡੇ {m} ਦਾ ਰਿਪੇਅਰ ਚੱਲ ਰਿਹਾ ਹੈ।' },
+        'Waiting for Part': { en: 'we are waiting for a part for your {m}.', hi: 'आपके {m} के लिए पार्ट का इंतज़ार है।', pa: 'ਤੁਹਾਡੇ {m} ਲਈ ਪਾਰਟ ਦੀ ਉਡੀਕ ਹੈ।' },
+        'Ready for Pickup': { en: 'good news, your {m} is ready. You can collect it from the shop.', hi: 'खुशखबरी, आपका {m} तैयार है। आप दुकान से ले जा सकते हैं।', pa: 'ਖ਼ੁਸ਼ਖ਼ਬਰੀ, ਤੁਹਾਡਾ {m} ਤਿਆਰ ਹੈ। ਤੁਸੀਂ ਦੁਕਾਨ ਤੋਂ ਲੈ ਜਾ ਸਕਦੇ ਹੋ।' },
+        'Delivered': { en: 'your {m} has already been handed over.', hi: 'आपका {m} आपको दे दिया गया है।', pa: 'ਤੁਹਾਡਾ {m} ਤੁਹਾਨੂੰ ਦੇ ਦਿੱਤਾ ਗਿਆ ਹੈ।' },
+        'Returned': { en: 'your {m} has been returned.', hi: 'आपका {m} वापस कर दिया गया है।', pa: 'ਤੁਹਾਡਾ {m} ਵਾਪਸ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।' }
+      };
+      var nm = data.first_name ? data.first_name + ' ' : '';
+      var say = L({ en: 'Namaste ' + nm + 'ji. ', hi: 'नमस्ते ' + nm + 'जी। ', pa: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ' + nm + 'ਜੀ। ' });
+      reps.slice(0, 3).forEach(function (r) {
+        var tpl = L(SAY_ST[r.status]) || '';
+        if (tpl) { tpl = tpl.replace('{m}', r.device_model || ''); say += tpl.charAt(0).toUpperCase() + tpl.slice(1) + ' '; }
+      });
+      bot(html, links, ['repair', 'timing', 'human'], 0, say);
     }).catch(function () {
       ty.remove();
       bot(L({ en: 'Technical problem. Please check your internet and try again, or open the tracking page.', hi: 'तकनीकी समस्या। इंटरनेट चेक करके दोबारा कोशिश करें, या ट्रैकिंग पेज खोलें।', pa: 'ਤਕਨੀਕੀ ਸਮੱਸਿਆ। ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਟ੍ਰੈਕਿੰਗ ਪੇਜ ਖੋਲ੍ਹੋ।' }), ['track', 'call'], ['status'], 0);
@@ -729,7 +821,11 @@
     }) + tip, [
       { href: waLink(msg), t: { en: '💬 Send on WhatsApp', hi: '💬 WhatsApp पर भेजें', pa: '💬 WhatsApp ਤੇ ਭੇਜੋ' } },
       'book', 'call'
-    ], ['timing', 'status']);
+    ], ['timing', 'status'], null, L({
+      en: 'Alright, your enquiry is ready. Tap the green WhatsApp button below, and Ankush will tell you the exact rate.',
+      hi: 'ठीक है, आपकी जानकारी तैयार है। नीचे हरे WhatsApp बटन को दबाइए, अंकुश जी आपको सही रेट बता देंगे।',
+      pa: 'ਠੀਕ ਹੈ, ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਤਿਆਰ ਹੈ। ਹੇਠਾਂ ਹਰੇ WhatsApp ਬਟਨ ਨੂੰ ਦਬਾਓ, ਅੰਕੁਸ਼ ਜੀ ਤੁਹਾਨੂੰ ਸਹੀ ਰੇਟ ਦੱਸ ਦੇਣਗੇ।'
+    }) + (tip ? ' ' + L({ en: 'And please do not charge the wet phone.', hi: 'और हाँ, पानी वाले फोन को चार्ज मत कीजिए।', pa: 'ਅਤੇ ਹਾਂ, ਗਿੱਲੇ ਫ਼ੋਨ ਨੂੰ ਚਾਰਜ ਨਾ ਕਰੋ।' }) : ''));
   }
 
   // ---------- Bol kar baat (voice) ----------
@@ -789,8 +885,8 @@
     rec.onerror = function (e) {
       errored = true;
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { voiceMode = false; bot(L(UI.micDenied), null, null, 0); }
-      else if (e.error === 'no-speech') bot(L(UI.micNone), null, null, 0);
-      else if (e.error === 'language-not-supported' && rec.lang !== 'hi-IN') { bot(L(UI.micNone), null, null, 0); }
+      else if (e.error === 'no-speech') bot(L(UI.micNone), null, null, 0, L(SAY.micNone));
+      else if (e.error === 'language-not-supported' && rec.lang !== 'hi-IN') { bot(L(UI.micNone), null, null, 0, L(SAY.micNone)); }
     };
     rec.onend = function () {
       listening = false;
@@ -802,42 +898,93 @@
         input.value = '';
         handle(t);
       } else if (!errored) {
-        bot(L(UI.micNone), null, null, 0);
+        bot(L(UI.micNone), null, null, 0, L(SAY.micNone));
       }
     };
     try { rec.start(); } catch (e) { listening = false; }
   }
 
+  // Phone me jo sabse natural awaaz ho, wahi chuno.
+  // Edge ki "Natural/Online", Google ki aur iPhone ki "Enhanced/Premium" awaazein
+  // insaan jaisi lagti hain; eSpeak jaisi robot awaazein sabse peeche.
+  var voiceCache = {};
   function pickVoice(code) {
     if (!synth || !synth.getVoices) return null;
-    var vs = synth.getVoices(), base = code.split('-')[0], i;
-    for (i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.replace('_', '-').toLowerCase() === code.toLowerCase()) return vs[i];
-    for (i = 0; i < vs.length; i++) if (vs[i].lang && vs[i].lang.toLowerCase().indexOf(base) === 0) return vs[i];
-    return null;
+    if (voiceCache[code]) return voiceCache[code];
+    var vs = synth.getVoices(), base = code.split('-')[0].toLowerCase(), best = null, bestScore = -1;
+    vs.forEach(function (v) {
+      var vl = (v.lang || '').replace('_', '-').toLowerCase(), n = (v.name || '').toLowerCase(), sc = 0;
+      if (vl === code.toLowerCase()) sc += 100;
+      else if (vl.indexOf(base) === 0) sc += 60;
+      else return;
+      if (/natural|neural|wavenet|premium|enhanced|online/.test(n)) sc += 40;
+      if (/google/.test(n)) sc += 25;
+      if (/swara|madhur|kalpana|hemant|lekha|neerja|prabhat|heera|ravi/.test(n)) sc += 10;
+      if (/espeak|compact|robot|novelty/.test(n)) sc -= 80;
+      if (v.localService === false) sc += 5;
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    });
+    if (best && vs.length) voiceCache[code] = best;
+    return best;
   }
 
-  function speak(html) {
-    if (!voiceMode || !synth) return;
+  // Likhe hue text ko bolne layak banao: emoji hatao, ₹/samay/24x7 sahi padho
+  function speechText(html) {
     var d = document.createElement('div');
     d.innerHTML = String(html).replace(/<br\s*\/?>/gi, '. ').replace(/<\/(div|span)>/gi, '$&. ').replace(/<(div|b|span)\b/gi, ' $&');
-    var text = (d.textContent || '')
+    var t = d.textContent || '';
+    var W = {
+      rs: { en: ' rupees', hi: ' रुपये', pa: ' ਰੁਪਏ' },
+      to: { en: ' to ', hi: ' से ', pa: ' ਤੋਂ ' },
+      or: { en: ' or ', hi: ' या ', pa: ' ਜਾਂ ' },
+      allday: { en: 'all day, every day', hi: 'चौबीसों घंटे', pa: 'ਚੌਵੀ ਘੰਟੇ' },
+      km: { en: ' kilometres', hi: ' किलोमीटर', pa: ' ਕਿਲੋਮੀਟਰ' }
+    };
+    return t
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B50}]/gu, '')
-      .replace(/•/g, '').replace(/[“”"]/g, '').replace(/\s*–\s*/g, L({ en: ' to ', hi: ' से ', pa: ' ਤੋਂ ' }))
-      .replace(/([।:!?])\s*\./g, '$1').replace(/(\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
+      .replace(/₹\s?(\d[\d,]*)/g, function (_, n) { return n.replace(/,/g, '') + L(W.rs); })
+      .replace(/\b(\d{1,2}):00\b/g, '$1')
+      .replace(/24\s?x\s?7/gi, L(W.allday))
+      .replace(/(\d)\s?(km|किमी|ਕਿਮੀ)\b/gi, '$1' + L(W.km))
+      .replace(/(\d)\s*[–-]\s*(\d)/g, '$1' + L(W.to) + '$2')
+      .replace(/(\S)\s?\/\s?(\S)/g, '$1' + L(W.or) + '$2')
+      .replace(/\s*[–—]\s*/g, ', ')
+      .replace(/[()]/g, ', ')
+      .replace(/•/g, '. ').replace(/[“”"«»]/g, '')
+      .replace(/\s*,\s*([,.।!?])/g, '$1')
+      .replace(/([।:!?])\s*\./g, '$1').replace(/(\.\s*){2,}/g, '. ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function speak(html, isScript) {
+    if (!voiceMode || !synth) return;
+    var text = speechText(html);
     if (!text) return;
     var code = VOICE_LANG[lang] || 'hi-IN';
     var v = pickVoice(code);
     // Punjabi aawaz har phone me nahi hoti; na ho to chup rehna behtar
     if (!v && lang === 'pa') return;
     stopSpeaking();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = v ? v.lang : code;
-    if (v) u.voice = v;
-    u.rate = lang === 'en' ? 1 : 0.95;
+    // Vaakya-vaakya karke bolo: beech me natural viraam milta hai, aur
+    // Chrome me lamba text beech me katne ki dikkat bhi nahi aati
+    var parts = text.match(/[^।.!?]+[।.!?]*/g) || [text];
+    var good = v && /natural|neural|wavenet|premium|enhanced|online|google/i.test(v.name || '');
     var spk = box.querySelector('.spk');
-    u.onstart = function () { spk.classList.add('on'); };
-    u.onend = u.onerror = function () { spk.classList.remove('on'); };
-    synth.speak(u);
+    var left = parts.length;
+    setTimeout(function () {
+      parts.forEach(function (part, i) {
+        part = part.trim();
+        if (!part) { left--; return; }
+        var u = new SpeechSynthesisUtterance(part);
+        u.lang = v ? v.lang : code;
+        if (v) { try { u.voice = v; } catch (e) {} }
+        u.rate = good ? 1 : (lang === 'en' ? 0.98 : 0.93);
+        u.pitch = 1;
+        if (i === 0) u.onstart = function () { spk.classList.add('on'); };
+        u.onend = u.onerror = function () { if (--left <= 0) spk.classList.remove('on'); };
+        synth.speak(u);
+      });
+    }, 80);
   }
 
   function stopSpeaking() {
