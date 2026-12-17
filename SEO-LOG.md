@@ -474,3 +474,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-17 – No site change (audit only)
+- Research: searched "mobile repair shop Safidon Jind iPhone screen replacement". Results are IndiaMART sellers, Flipkart city pages (Jammu, Gurgaon, Faridabad), odoo/ueni/github.io/Google Sites shops from other towns and a Cashify city picker; no Safidon/Jind/Assandh repair website competes. Also searched the brand name "Shree Sawriya Solutions Assandh": the search tool returned only unrelated "Sawariya" businesses (D&B, IndiaMART, realestateindia) — this search engine is not Google, but it shows the brand has almost no off-site mentions yet (directory listings with the same name-address-phone would help).
+- Audit: no site commits since 2026-12-08. All 5 public pages parse with balanced tags, one H1 each, JSON-LD parses, no internal link to a missing file, sitemap.xml valid; admin pages + 404 still noindex.
+- Change: none.
+
+### Ideas for future days
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner confirms the exact pin from his Google Business Profile.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
+- postalCode in address JSON-LD (verify PIN with owner).
+- When new Google reviews are added to the home page, bump the home lastmod the same day.
