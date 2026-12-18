@@ -486,3 +486,11 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (fixes the square-logo crop too).
 - postalCode in address JSON-LD (verify PIN with owner).
 - When new Google reviews are added to the home page, bump the home lastmod the same day.
+
+## 2026-12-18 – No site change (audit only)
+- Research: searched "mobile repair shop Munak Gharaunda Karnal phone repair". Results are Flipkart city pages (Karnal, Panipat and others), Quikr Karnal, D&B, worldorgs, explurger/ueni listings, a Cashify Karnal store page and IndiaMART sellers (Panipat and others); no Assandh/Karnal-area repair website competes.
+- Audit: no site commits since 2026-12-08. All 5 public pages parse with balanced tags, one H1 each, JSON-LD parses, no internal link to a missing file, sitemap.xml valid; admin pages + 404 still noindex.
+- Change: none.
+
+### Ideas for future days
+- Unchanged from 2026-12-17 (all need owner-only facts: back glass service, GBP map pin/geo, shop photo, PIN code; bump home lastmod when reviews change).
