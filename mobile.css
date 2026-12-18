@@ -48,3 +48,16 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:mani
 @media (max-width:380px){
   table.hours td{font-size:.88rem}
 }
+
+/* ---------- readability + chat-button clearance ----------
+   Keep the last buttons/footer reachable: the floating chat button
+   (and, on the home page, the bottom tab bar) must never sit on top
+   of page content that cannot scroll clear of it. */
+@media (max-width:720px){
+  body{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:721px){
+  body{padding-bottom:96px}
+  html{scroll-padding-bottom:96px}
+}

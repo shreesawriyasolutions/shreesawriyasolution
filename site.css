@@ -16,15 +16,15 @@
 .logo,.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:.98rem;letter-spacing:-.01em;color:var(--ink);min-width:0}
 .logo img,.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 .logo span,.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.back-btn,.back{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:500;font-size:.95rem;padding:8px 14px;border-radius:99px;white-space:nowrap}
-.back-btn:hover,.back:hover{color:var(--ink);background:rgba(255,255,255,.4)}
+.back-btn,.back{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;font-size:.95rem;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.back-btn:hover,.back:hover{color:var(--ink);background:var(--glass-strong)}
 .navbar .logo+.back-btn,.navbar .brand+.nav-right{margin-left:auto}
 .nav-links{display:none;gap:4px;margin-left:auto}
-.nav-links a{padding:8px 14px;border-radius:99px;color:var(--ink-2);font-weight:500;font-size:.95rem}
-.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.4)}
+.nav-links a{padding:8px 14px;border-radius:99px;color:var(--ink);font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:var(--ink);background:var(--glass-strong)}
 .nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
-.lang-switcher,.lang{display:flex;gap:2px;border-radius:99px;padding:3px;background:rgba(255,255,255,.35);border:1px solid var(--edge)}
-.lang-btn,.lb{border:0;background:none;font:inherit;font-size:.85rem;font-weight:600;padding:4px 11px;min-height:0;min-width:0;border-radius:99px;cursor:pointer;color:var(--ink-2);transition:background .2s}
+.lang-switcher,.lang{display:flex;gap:2px;border-radius:99px;padding:3px;background:var(--glass-strong);border:1px solid var(--edge)}
+.lang-btn,.lb{border:0;background:none;font:inherit;font-size:.85rem;font-weight:600;padding:4px 11px;min-height:0;min-width:0;border-radius:99px;cursor:pointer;color:var(--ink);transition:background .2s}
 .lang-btn.active,.lb.active{background:var(--green);color:var(--paper);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .admin-btn{border:1px solid var(--edge);background:var(--glass-strong);color:var(--ink);font:600 .85rem var(--body);padding:7px 14px;border-radius:99px;cursor:pointer}
 .admin-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
@@ -65,10 +65,10 @@ section{padding:clamp(32px,6vw,64px) 20px}
 .accordion-container{max-width:800px;margin:0 auto;display:grid;gap:14px}
 .acc-item{border-radius:var(--r-md);overflow:hidden}
 .acc-header{padding:18px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;user-select:none}
-.acc-header:hover{background:rgba(255,255,255,.3)}
+.acc-header:hover{background:var(--glass-strong)}
 .acc-header h3{font-size:1.1rem;font-weight:600;flex:1;letter-spacing:-.01em}
 .acc-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--head);font-size:.85rem;font-weight:700;flex:none}
-.acc-arrow{color:var(--ink-2);font-size:.9rem;transition:transform .3s;flex:none}
+.acc-arrow{color:var(--ink);font-size:.9rem;transition:transform .3s;flex:none}
 .acc-item.open .acc-arrow{transform:rotate(180deg)}
 .acc-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
 .acc-item.open .acc-body{max-height:2000px}
@@ -107,8 +107,8 @@ input[type="date"]{color-scheme:light dark}
 .about-box ul{color:var(--ink-2);padding-left:22px;margin-bottom:14px;line-height:1.9}
 .about-box ul li::marker{color:var(--green)}
 .trainer-box{text-align:center}
-.trainer-box .cert{background:rgba(255,255,255,.34);border:1px solid var(--edge);border-left:3px solid var(--signal);padding:12px 16px;border-radius:12px;color:var(--ink-2);font-size:.95rem;text-align:left;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.trainer-box .cert{background:rgba(255,255,255,.06)}}
+.trainer-box .cert{background:var(--glass-strong);border:1px solid var(--edge);border-left:3px solid var(--signal);padding:12px 16px;border-radius:12px;color:var(--ink);font-size:.95rem;text-align:left;margin-bottom:10px}
+
 .courses-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1100px;margin:0 auto}
 .course-card{border-radius:var(--r-lg);padding:26px;overflow:hidden;transition:transform .3s}
 .course-card:hover{transform:translateY(-4px)}
