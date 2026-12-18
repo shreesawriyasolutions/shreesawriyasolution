@@ -316,7 +316,7 @@
     '#ssb-btn:active{transform:scale(.95)}#ssb-btn svg{width:24px;height:24px;flex:none}' +
     '#ssb-btn .dot{position:absolute;top:6px;right:8px;width:11px;height:11px;border-radius:50%;background:#F4C430;box-shadow:0 0 0 2px #0A5A48}' +
     '#ssb-btn.seen .dot{display:none}' +
-    '@media (max-width:720px){#ssb-btn{bottom:calc(92px + env(safe-area-inset-bottom,0px));right:14px;padding:0;width:56px;justify-content:center}#ssb-btn .lbl{display:none}}' +
+    '@media (max-width:720px){#ssb-btn{bottom:calc(92px + env(safe-area-inset-bottom,0px));right:14px;padding:0;width:52px;height:52px;justify-content:center}#ssb-btn .lbl{display:none}#ssb-btn.ssb-nodock{bottom:calc(18px + env(safe-area-inset-bottom,0px))}}' +
     '#ssb{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9001;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;border-radius:22px;background:#F6FAF8;color:#0B1612;border:1px solid rgba(11,22,18,.1);box-shadow:0 30px 60px -20px rgba(7,61,49,.55);font:15px/1.5 Hind,system-ui,sans-serif}' +
     '#ssb.ssb-on{display:flex;animation:ssbIn .28s cubic-bezier(.2,.9,.3,1.2)}@keyframes ssbIn{from{opacity:0;transform:translateY(16px) scale(.97)}}' +
     '@media (max-width:720px){#ssb{right:8px;left:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:calc(100% - 16px - env(safe-area-inset-bottom,0px));max-height:none}}' +
@@ -385,6 +385,8 @@
 
     btn = el('button');
     btn.id = 'ssb-btn'; btn.type = 'button';
+    /* Pages without the mobile bottom tab bar: sit in the corner instead of floating high over content. */
+    if (!document.querySelector('.dock')) btn.classList.add('ssb-nodock');
     btn.setAttribute('aria-label', L(UI.open));
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="lbl">' + esc(L(UI.open)) + '</span><span class="dot"></span>';
     try { if (sessionStorage.getItem('ssb_seen')) btn.classList.add('seen'); } catch (e) {}
