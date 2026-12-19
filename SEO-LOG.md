@@ -494,3 +494,12 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 
 ### Ideas for future days
 - Unchanged from 2026-12-17 (all need owner-only facts: back glass service, GBP map pin/geo, shop photo, PIN code; bump home lastmod when reviews change).
+
+## 2026-12-19 – No site change (audit only)
+- Research: searched "mobile repairing course Panipat Jind chip level training". Results are IndiaMART category/seller pages (other cities), careers360/collegedunia/collegedekho explainers, coursetakers, freshersworld and a Delhi classified; no Panipat/Jind/Karnal-area training-centre website competes.
+- Reviewed owner's 2026-12-18 commit (PR #8): readability/contrast CSS on index, booking and training, plus removal of the first-visit language popup on index.html (the dialog markup stays but is `hidden`). Good for users and for Google (no full-screen interstitial on first load). Visible text/content unchanged, so sitemap lastmods stay.
+- Audit: all 5 public pages parse with balanced tags, one H1 each, JSON-LD parses, no internal link to a missing file, sitemap.xml valid; admin pages + 404 still noindex.
+- Change: none.
+
+### Ideas for future days
+- Unchanged from 2026-12-17 (all need owner-only facts: back glass service, GBP map pin/geo, shop photo, PIN code; bump home lastmod when reviews change).
