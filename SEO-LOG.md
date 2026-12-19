@@ -503,3 +503,9 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 
 ### Ideas for future days
 - Unchanged from 2026-12-17 (all need owner-only facts: back glass service, GBP map pin/geo, shop photo, PIN code; bump home lastmod when reviews change).
+
+## 2026-12-19 – Facebook link, PIN code, schema polish (PR, not merged)
+- Owner asked for website SEO. Audit: titles/meta/canonical/OG/Twitter/JSON-LD/sitemap/robots already in good shape on all 5 public pages; Search Console verification tag already on home page.
+- Verified from the owner's own Facebook Page ("Shree sawriya solutions"): profile URL https://www.facebook.com/profile.php?id=61596899079414 and postal code 132039 in the Page location. Page hours there show closing 9:00 PM while the site says 8:00 PM, and Page email is Info@ while site uses support@ — owner to confirm which is right; site hours/email NOT changed.
+- Change (branch seo/facebook-pin-schema, PR only): Facebook link added to every footer and to LocalBusiness sameAs; postalCode 132039 in all address JSON-LD and footer address; email added to LocalBusiness schema; @type adds MobilePhoneStore; og:locale en_IN + og:image:alt on all pages; theme-color added to the 4 pages missing it; owner name "Ankush" now visible in About Me heading/intro (en/hi/pa). Sitemap lastmods bumped to 2026-12-19.
+- Still owner-only: geo lat/long from GBP pin, shop photo for og:image, confirm PIN/hours/email, Google reviews/GBP posts (off-site).
