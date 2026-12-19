@@ -96,9 +96,9 @@
       id: 'timing',
       k: ['time', 'timing', 'timings', 'open', 'close', 'band', 'khula', 'khuli', 'kab', 'hours', 'sunday', 'ravivar', 'chutti', 'holiday', 'samay', 'baje', 'टाइम', 'समय', 'खुला', 'बंद', 'कब', 'रविवार', 'छुट्टी', 'ਟਾਈਮ', 'ਸਮਾਂ', 'ਖੁੱਲ੍ਹ', 'ਬੰਦ', 'ਕਦੋਂ', 'ਐਤਵਾਰ', 'ਛੁੱਟੀ'],
       a: {
-        en: '🕘 We are open <b>every day, 9:00 AM – 9:00 PM</b> (Sunday too).<br>📍 Post Office Wali Gali, Salwan Chowk, Assandh, Karnal (Haryana).',
-        hi: '🕘 दुकान <b>हर दिन सुबह 9:00 से रात 9:00 बजे</b> तक खुली रहती है (रविवार को भी)।<br>📍 पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल (हरियाणा)।',
-        pa: '🕘 ਦੁਕਾਨ <b>ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9:00 ਤੋਂ ਰਾਤ 9:00 ਵਜੇ</b> ਤੱਕ ਖੁੱਲ੍ਹੀ ਹੈ (ਐਤਵਾਰ ਵੀ)।<br>📍 ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ (ਹਰਿਆਣਾ)।'
+        en: '🕘 We are open <b>every day, 9:00 AM – 9:00 PM</b> (Sunday too). Note: Timings may vary slightly depending on weather, workload and other circumstances.<br>📍 Post Office Wali Gali, Salwan Chowk, Assandh, Karnal (Haryana).',
+        hi: '🕘 दुकान <b>हर दिन सुबह 9:00 से रात 9:00 बजे</b> तक खुली रहती है (रविवार को भी)। नोट: मौसम, काम के भार और अन्य परिस्थितियों के अनुसार समय में थोड़ा बदलाव हो सकता है।<br>📍 पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल (हरियाणा)।',
+        pa: '🕘 ਦੁਕਾਨ <b>ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9:00 ਤੋਂ ਰਾਤ 9:00 ਵਜੇ</b> ਤੱਕ ਖੁੱਲ੍ਹੀ ਹੈ (ਐਤਵਾਰ ਵੀ)। ਨੋਟ: ਮੌਸਮ, ਕੰਮ ਦੇ ਭਾਰ ਅਤੇ ਹੋਰ ਹਾਲਾਤਾਂ ਅਨੁਸਾਰ ਸਮੇਂ ਵਿੱਚ ਥੋੜ੍ਹਾ ਬਦਲਾਅ ਹੋ ਸਕਦਾ ਹੈ।<br>📍 ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ (ਹਰਿਆਣਾ)।'
       },
       links: ['map', 'call'], chips: ['status', 'repair']
     },
