@@ -96,9 +96,9 @@
       id: 'timing',
       k: ['time', 'timing', 'timings', 'open', 'close', 'band', 'khula', 'khuli', 'kab', 'hours', 'sunday', 'ravivar', 'chutti', 'holiday', 'samay', 'baje', 'टाइम', 'समय', 'खुला', 'बंद', 'कब', 'रविवार', 'छुट्टी', 'ਟਾਈਮ', 'ਸਮਾਂ', 'ਖੁੱਲ੍ਹ', 'ਬੰਦ', 'ਕਦੋਂ', 'ਐਤਵਾਰ', 'ਛੁੱਟੀ'],
       a: {
-        en: '🕘 We are open <b>every day, 9:00 AM – 8:00 PM</b> (Sunday too).<br>📍 Post Office Wali Gali, Salwan Chowk, Assandh, Karnal (Haryana).',
-        hi: '🕘 दुकान <b>हर दिन सुबह 9:00 से रात 8:00 बजे</b> तक खुली रहती है (रविवार को भी)।<br>📍 पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल (हरियाणा)।',
-        pa: '🕘 ਦੁਕਾਨ <b>ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9:00 ਤੋਂ ਰਾਤ 8:00 ਵਜੇ</b> ਤੱਕ ਖੁੱਲ੍ਹੀ ਹੈ (ਐਤਵਾਰ ਵੀ)।<br>📍 ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ (ਹਰਿਆਣਾ)।'
+        en: '🕘 We are open <b>every day, 9:00 AM – 9:00 PM</b> (Sunday too).<br>📍 Post Office Wali Gali, Salwan Chowk, Assandh, Karnal (Haryana).',
+        hi: '🕘 दुकान <b>हर दिन सुबह 9:00 से रात 9:00 बजे</b> तक खुली रहती है (रविवार को भी)।<br>📍 पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल (हरियाणा)।',
+        pa: '🕘 ਦੁਕਾਨ <b>ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9:00 ਤੋਂ ਰਾਤ 9:00 ਵਜੇ</b> ਤੱਕ ਖੁੱਲ੍ਹੀ ਹੈ (ਐਤਵਾਰ ਵੀ)।<br>📍 ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ (ਹਰਿਆਣਾ)।'
       },
       links: ['map', 'call'], chips: ['status', 'repair']
     },
@@ -106,9 +106,9 @@
       id: 'address',
       k: ['address', 'location', 'kaha', 'kahan', 'kidhar', 'map', 'pata', 'shop', 'dukan', 'direction', 'salwan', 'assandh', 'asandh', 'karnal', 'पता', 'कहाँ', 'कहां', 'दुकान', 'लोकेशन', 'ਪਤਾ', 'ਕਿੱਥੇ', 'ਦੁਕਾਨ'],
       a: {
-        en: '📍 <b>Shree Sawriya Solutions</b><br>Post Office Wali Gali, Salwan Chowk, Assandh, Karnal, Haryana.<br>🕘 Open every day 9 AM – 8 PM.',
-        hi: '📍 <b>श्री सावरिया सॉल्यूशंस</b><br>पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल, हरियाणा।<br>🕘 हर दिन सुबह 9 से रात 8 बजे तक।',
-        pa: '📍 <b>ਸ਼੍ਰੀ ਸਾਵਰਿਆ ਸੋਲਿਊਸ਼ਨਜ਼</b><br>ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ, ਹਰਿਆਣਾ।<br>🕘 ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9 ਤੋਂ ਰਾਤ 8 ਵਜੇ।'
+        en: '📍 <b>Shree Sawriya Solutions</b><br>Post Office Wali Gali, Salwan Chowk, Assandh, Karnal, Haryana.<br>🕘 Open every day 9 AM – 9 PM.',
+        hi: '📍 <b>श्री सावरिया सॉल्यूशंस</b><br>पोस्ट ऑफिस वाली गली, सालवन चौक, असंध, करनाल, हरियाणा।<br>🕘 हर दिन सुबह 9 से रात 9 बजे तक।',
+        pa: '📍 <b>ਸ਼੍ਰੀ ਸਾਵਰਿਆ ਸੋਲਿਊਸ਼ਨਜ਼</b><br>ਪੋਸਟ ਆਫ਼ਿਸ ਵਾਲੀ ਗਲੀ, ਸਾਲਵਨ ਚੌਕ, ਅਸੰਧ, ਕਰਨਾਲ, ਹਰਿਆਣਾ।<br>🕘 ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9 ਤੋਂ ਰਾਤ 9 ਵਜੇ।'
       },
       links: ['map', 'call']
     },
@@ -233,9 +233,9 @@
       id: 'booking',
       k: ['book', 'booking', 'appointment', 'slot', 'बुक', 'बुकिंग', 'अपॉइंटमेंट', 'ਬੁੱਕ', 'ਬੁਕਿੰਗ'],
       a: {
-        en: '📅 You can book a free diagnosis online, or simply walk in any day 9 AM – 8 PM.',
-        hi: '📅 फ्री जांच की ऑनलाइन बुकिंग कर सकते हैं, या हर दिन सुबह 9 से रात 8 बजे के बीच सीधे दुकान आ जाएं।',
-        pa: '📅 ਫ੍ਰੀ ਜਾਂਚ ਦੀ ਆਨਲਾਈਨ ਬੁਕਿੰਗ ਕਰ ਸਕਦੇ ਹੋ, ਜਾਂ ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9 ਤੋਂ ਰਾਤ 8 ਵਜੇ ਸਿੱਧੇ ਦੁਕਾਨ ਆ ਜਾਓ।'
+        en: '📅 You can book a free diagnosis online, or simply walk in any day 9 AM – 9 PM.',
+        hi: '📅 फ्री जांच की ऑनलाइन बुकिंग कर सकते हैं, या हर दिन सुबह 9 से रात 9 बजे के बीच सीधे दुकान आ जाएं।',
+        pa: '📅 ਫ੍ਰੀ ਜਾਂਚ ਦੀ ਆਨਲਾਈਨ ਬੁਕਿੰਗ ਕਰ ਸਕਦੇ ਹੋ, ਜਾਂ ਹਰ ਰੋਜ਼ ਸਵੇਰੇ 9 ਤੋਂ ਰਾਤ 9 ਵਜੇ ਸਿੱਧੇ ਦੁਕਾਨ ਆ ਜਾਓ।'
       },
       links: ['book'], chips: ['repair']
     },
@@ -653,7 +653,7 @@
         if (r.warranty_until) html += '<div class="c">🛡️ ' + esc(L({ en: 'Warranty till', hi: 'वारंटी', pa: 'ਵਾਰੰਟੀ' })) + ': ' + esc(fmtDate(r.warranty_until)) + '</div>';
         html += '</div>';
       });
-      if (anyReady) html += '<div style="margin-top:8px">' + L({ en: '🎉 Your phone is ready! Collect it from the shop (9 AM – 8 PM), or ask for home delivery (₹150).', hi: '🎉 आपका फोन तैयार है! दुकान से ले जाएं (सुबह 9 – रात 8), या घर डिलीवरी (₹150) मंगवाएं।', pa: '🎉 ਤੁਹਾਡਾ ਫ਼ੋਨ ਤਿਆਰ ਹੈ! ਦੁਕਾਨ ਤੋਂ ਲੈ ਜਾਓ (ਸਵੇਰੇ 9 – ਰਾਤ 8), ਜਾਂ ਘਰ ਡਿਲੀਵਰੀ (₹150) ਮੰਗਵਾਓ।' }) + '</div>';
+      if (anyReady) html += '<div style="margin-top:8px">' + L({ en: '🎉 Your phone is ready! Collect it from the shop (9 AM – 9 PM), or ask for home delivery (₹150).', hi: '🎉 आपका फोन तैयार है! दुकान से ले जाएं (सुबह 9 – रात 9), या घर डिलीवरी (₹150) मंगवाएं।', pa: '🎉 ਤੁਹਾਡਾ ਫ਼ੋਨ ਤਿਆਰ ਹੈ! ਦੁਕਾਨ ਤੋਂ ਲੈ ਜਾਓ (ਸਵੇਰੇ 9 – ਰਾਤ 9), ਜਾਂ ਘਰ ਡਿਲੀਵਰੀ (₹150) ਮੰਗਵਾਓ।' }) + '</div>';
       var links = ['track'];
       if (anyReady) links.push({ href: waLink('Namaste, mera phone (' + reps[0].repair_code + ') ready hai. Main lene aa raha/rahi hoon / home delivery chahiye.'), t: { en: '💬 Tell the shop', hi: '💬 दुकान को बताएं', pa: '💬 ਦੁਕਾਨ ਨੂੰ ਦੱਸੋ' } });
       else links.push('call');
