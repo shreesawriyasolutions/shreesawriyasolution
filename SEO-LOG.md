@@ -513,3 +513,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 ## 2026-12-19 – Closing time 9 PM + both emails (owner confirmed)
 - Owner confirmed: PIN 132039 correct; shop closes 9:00 PM (site said 8 PM, Facebook Page said 9 PM — 9 PM is right); both support@ and info@shreesawriyasolutions.in work.
 - Change: closing time 8 PM → 9 PM everywhere (schema closes 21:00, hours table, meta description, FAQ/booking/training text en/hi/pa, open/closed badge text + logic h<21, chatbot bot.js en/hi/pa); booking form gained an 08:00–09:00 PM slot. Both emails (support@ first, then info@) in every footer, card.html contact, and LocalBusiness schema email array.
+
+## 2026-12-20 – No site change (audit only)
+- Research: searched "mobile phone repair Assandh Karnal open Sunday" — results are Flipkart city pages (Karnal, Panipat), Quikr Karnal, Cashify store pages, IndiaMART sellers, explurger/magicpin listings and an odoo shop from another town; no Assandh/Karnal repair website competes. Searched the domain "shreesawriyasolutions.in": the search tool (not Google) returns only unrelated "Shreeya"/"Shree" IT companies — still almost no off-site mentions of the brand.
+- Reviewed the 2026-12-19 changes (PR #9 Facebook/PIN/schema, PR #10 9 PM closing + both emails, PR #11 "timings may vary" note): no leftover 8 PM text on the 5 public pages or bot.js; schema closes 21:00 everywhere; booking FAQPage answer text is all visible on the page (the note sits in its own paragraph just after the answer), so it's fine.
+- Audit: all 5 public pages parse with balanced tags, one H1 each, every img has alt, JSON-LD parses, no internal link to a missing file, sitemap.xml valid (all lastmods 2026-12-19, correct); admin pages + 404 still noindex.
+- Change: none.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
+- Off-site: same name-address-phone on Justdial/IndiaMART/Facebook; ask happy customers for Google reviews; bump home lastmod when reviews on the page change.
