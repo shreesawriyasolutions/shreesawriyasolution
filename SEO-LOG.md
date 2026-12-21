@@ -525,3 +525,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - If the owner confirms back glass / body replacement is a regular iPhone service, add one honest line (all 3 languages) on iphone-repair.html.
 - Off-site: same name-address-phone on Justdial/IndiaMART/Facebook; ask happy customers for Google reviews; bump home lastmod when reviews on the page change.
+
+## 2026-12-21 – iPhone "Back Glass" service card
+- Research: searched "iPhone back glass replacement Karnal Assandh shop". Results are Apple support, foreign chains (Asurion, iSmash, Mobile Klinik), Cashify city pickers, IndiaMART/Flipkart part listings and a Flipkart Karnal repair page; no Assandh/Karnal repair website targets back glass.
+- Gap: back glass replacement was already shown on the site (Our Works photo "iPhone broken back glass replacement – before and after", added 2026-12-01; chatbot lists back glass among iPhone services and offers a "Back glass" fault option), but iphone-repair.html had no back glass section, so the page couldn't rank for it. Earlier logs waited for owner confirmation; the shop's own before/after job on the home page is enough to list it as a service (no price/time/warranty claims added).
+- Change: iphone-repair.html — new card 20 "Back Glass" (en/hi/pa: cracked/broken back glass, back glass replacement) with a WhatsApp Book Now button in the same format as the other cards; "Back Glass Replacement" added to the Service OfferCatalog JSON-LD. Sitemap lastmod for iphone-repair.html → 2026-12-21.
+- Checks: tags balanced, JSON-LD parses, sitemap.xml valid, no missing internal links, card opens in a headless browser with no JS errors.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; add "back glass replacement" to GBP services; bump home lastmod when reviews on the page change.
