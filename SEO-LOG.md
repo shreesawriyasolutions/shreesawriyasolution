@@ -536,3 +536,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; add "back glass replacement" to GBP services; bump home lastmod when reviews on the page change.
+
+## 2026-12-22 – Course anchors + unique Course URLs in training schema
+- Research: searched "mobile repair Kaithal Pundri Assandh phone repair shop". Results are bino.bot, D&B profiles, Flipkart city pages (Karnal, Panipat, Chandigarh), inrdeals service-centre lists, IndiaMART and ueni; no Assandh/Karnal-area repair or training website competes.
+- Gap: all four Course items in training.html's ItemList JSON-LD used the same url (training.html), and the course cards had no anchors, so Google can't tell the courses apart by URL and nothing could link straight to one course. The home page "Advanced Chip-Level Repair Course" slide's Enroll Now went to the top of training.html.
+- Change: ids course-basic / course-android / course-iphone / course-chip-level on the 4 course cards; each Course url now training.html#<id>; home slide Enroll Now → training.html#course-chip-level; site.css .course-card scroll-margin-top:96px so the sticky navbar doesn't cover the card. No visible text changed, so sitemap lastmods stay.
+- Checks: tags balanced (index, training), JSON-LD parses, sitemap.xml valid, no missing internal links, anchor opens in a headless browser with no JS errors.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- training.html has no sameAs/LocalBusiness block of its own (provider is inline) — could add Facebook sameAs to the provider if useful.
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; bump home lastmod when reviews on the page change.
