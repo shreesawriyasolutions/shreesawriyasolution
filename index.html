@@ -217,6 +217,14 @@ nav a:hover{color:var(--ink);background:var(--glass-strong)}
 .ripple{position:absolute;border-radius:50%;pointer-events:none;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.28);transform:translate(-50%,-50%) scale(0);animation:rip .75s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
+/* temporary fog notice (23 Dec 2026 only, auto-hides after) */
+.fog-notice{width:min(1120px,100% - 24px);margin:14px auto 0;padding:16px 20px;border-radius:20px;background:linear-gradient(180deg,#FFF3CD,#FFE9A8);border:1.5px solid #E0A800;color:#4a3800;box-shadow:var(--shadow);position:relative;z-index:5}
+.fog-notice[hidden]{display:none}
+.fog-notice strong{display:block;font-size:1.08rem;margin-bottom:4px}
+.fog-notice p{margin:0;font-size:.98rem;line-height:1.55}
+.fog-notice a{font-weight:700;color:#7a5b00}
+@media (prefers-color-scheme:dark){.fog-notice{background:linear-gradient(180deg,#4a3a00,#3a2d00);color:#ffe9a8;border-color:#b98a00}.fog-notice a{color:#ffd84f}}
+
 /* hero + Realistic Water Drop */
 .hero{position:relative;overflow:clip;padding:clamp(40px,7vw,88px) 0 clamp(44px,6vw,76px)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;z-index:1}
@@ -448,6 +456,12 @@ footer{padding:36px 0 18px}
     </div>
   </div>
 </header>
+
+<!-- TEMPORARY NOTICE: heavy fog early close, 23 Dec 2026 only (auto-hides after that date, IST) -->
+<div class="fog-notice" id="fogNotice" role="alert" hidden>
+  <strong data-en="⚠️ Shop closed early today (23 December)" data-hi="⚠️ आज दुकान जल्दी बंद है (23 दिसंबर)" data-pa="⚠️ ਅੱਜ ਦੁਕਾਨ ਜਲਦੀ ਬੰਦ ਹੈ (23 ਦਸੰਬਰ)">⚠️ Shop closed early today (23 December)</strong>
+  <p><span data-en="Due to heavy fog, Shree Sawriya Solutions has closed early today. Sorry for the inconvenience. The shop will open tomorrow at 9 AM (timings may vary depending on the weather). For anything urgent, please WhatsApp us:" data-hi="भारी धुंध (fog) की वजह से श्री सावरिया सॉल्यूशंस आज जल्दी बंद कर दी गई है। असुविधा के लिए खेद है। कल सुबह 9 बजे दुकान खुलेगी (मौसम के हिसाब से समय बदल सकता है)। ज़रूरी काम हो तो WhatsApp करें:" data-pa="ਭਾਰੀ ਧੁੰਦ (fog) ਕਾਰਨ ਸ਼੍ਰੀ ਸਾਵਰੀਆ ਸੋਲਿਊਸ਼ਨਜ਼ ਅੱਜ ਜਲਦੀ ਬੰਦ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ। ਅਸੁਵਿਧਾ ਲਈ ਖੇਦ ਹੈ। ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ ਦੁਕਾਨ ਖੁੱਲ੍ਹੇਗੀ (ਮੌਸਮ ਅਨੁਸਾਰ ਸਮਾਂ ਬਦਲ ਸਕਦਾ ਹੈ)। ਜ਼ਰੂਰੀ ਕੰਮ ਹੋਵੇ ਤਾਂ WhatsApp ਕਰੋ:">Due to heavy fog, Shree Sawriya Solutions has closed early today. Sorry for the inconvenience. The shop will open tomorrow at 9 AM (timings may vary depending on the weather). For anything urgent, please WhatsApp us:</span> <a href="https://wa.me/919720076900" target="_blank" rel="noopener">97200 76900</a></p>
+</div>
 
 <main id="top">
 <!-- HERO -->
@@ -817,12 +831,26 @@ var OPEN_TXT = {
   hi: ['अभी खुला है · रात 9 बजे तक', 'बंद है · सुबह 9 बजे खुलेगा'],
   pa: ['ਹੁਣ ਖੁੱਲ੍ਹਾ ਹੈ · ਰਾਤ 9 ਵਜੇ ਤੱਕ', 'ਬੰਦ ਹੈ · ਸਵੇਰੇ 9 ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ']
 };
+/* TEMPORARY: heavy-fog early close on 23 Dec 2026 (IST) only */
+var FOG_DAY = '2026-12-23';
+var FOG_TXT = {
+  en: 'Closed early today · heavy fog · opens tomorrow 9 AM',
+  hi: 'आज जल्दी बंद · भारी धुंध · कल सुबह 9 बजे खुलेगा',
+  pa: 'ਅੱਜ ਜਲਦੀ ਬੰਦ · ਭਾਰੀ ਧੁੰਦ · ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ ਖੁੱਲ੍ਹੇਗਾ'
+};
+function istDate() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
 function renderOpen() {
   var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'long', hour: 'numeric', hour12: false }).formatToParts(new Date());
   var day = parts.find(function (p) { return p.type === 'weekday'; }).value;
   var h = parseInt(parts.find(function (p) { return p.type === 'hour'; }).value, 10) % 24;
   var open = h >= 9 && h < 21, lang = document.documentElement.lang;
-  var el = document.getElementById('open'), t = (OPEN_TXT[lang] || OPEN_TXT.en)[open ? 0 : 1];
+  var fog = istDate() === FOG_DAY;
+  var notice = document.getElementById('fogNotice');
+  if (notice) notice.hidden = !fog;
+  var el = document.getElementById('open'), t = fog ? (FOG_TXT[lang] || FOG_TXT.en) : (OPEN_TXT[lang] || OPEN_TXT.en)[open ? 0 : 1];
+  if (fog) open = false;
   el.classList.toggle('on', open);
   document.getElementById('openText').textContent = t;
   document.querySelectorAll('#hours tr').forEach(function (tr) { tr.classList.toggle('today', tr.dataset.day === day); });
