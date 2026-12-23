@@ -548,3 +548,17 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - training.html has no sameAs/LocalBusiness block of its own (provider is inline) — could add Facebook sameAs to the provider if useful.
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; bump home lastmod when reviews on the page change.
+
+## 2026-12-23 – Android "Foldable Phones (Flip / Fold)" service card
+- Research: searched "mobile phone repair Nissing Karnal Assandh charging port speaker repair". Results are Flipkart city pages (Karnal, Panipat and others), odoo/Google Sites shops from other towns; no Assandh/Karnal-area repair website competes.
+- Audit: image alt text, width/height and lazy loading already fine on all public pages (carousel images get alt from gallery.json/our-works.json and lazy after the first).
+- Gap: the home page Our Works shows a real foldable job ("Samsung Galaxy Z Flip 5 touch not working – middle flex replaced"), but android-repair.html had no foldable section, so the page couldn't rank for Flip/Fold repair searches. Same approach as the 2026-12-21 back glass card.
+- Change: android-repair.html — new card 24 "Foldable Phones (Flip / Fold)" (en/hi/pa: Z Flip/Fold touch not working, middle (hinge) flex cable fault, middle flex replacement) with a WhatsApp Book Now button in the same format; "Foldable Phone (Galaxy Z Flip / Fold) Repair" added to the OfferCatalog JSON-LD. No price/time/warranty claims. Sitemap lastmod android-repair.html → 2026-12-23.
+- Checks: tags balanced, JSON-LD parses, sitemap.xml valid, no missing internal links, card opens in a headless browser with no JS errors.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Our Works also shows AirPods repair and an iPhone 11 Pro storage upgrade; AirPods is not listed on any service page — only add if the owner confirms it's a regular service (one photo of AirPods opened isn't a finished job).
+- iphone-repair.html / android-repair.html have no FAQ; a short visible FAQ (free diagnosis, open daily 9–9, WhatsApp booking — facts already on site) + FAQPage JSON-LD could help.
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; add "foldable phone repair" to GBP services.
