@@ -562,3 +562,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Our Works also shows AirPods repair and an iPhone 11 Pro storage upgrade; AirPods is not listed on any service page — only add if the owner confirms it's a regular service (one photo of AirPods opened isn't a finished job).
 - iphone-repair.html / android-repair.html have no FAQ; a short visible FAQ (free diagnosis, open daily 9–9, WhatsApp booking — facts already on site) + FAQPage JSON-LD could help.
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews; add "foldable phone repair" to GBP services.
+
+## 2026-12-24 – iPhone repair FAQ + FAQPage schema
+- Research: searched "iPhone repair near Assandh Karnal free checkup same day". Results are Flipkart city pages (Karnal, Panipat and others), Cashify (city picker + Karnal Kunjpura Rd store), Quikr Karnal, icareservice and mHeal press releases, an odoo shop from another town; no Assandh/Karnal repair website has an iPhone FAQ.
+- Gap: iphone-repair.html had no FAQ, so it had no question-style text for searches like "iPhone repair in Assandh", "free iPhone check-up", "iPhone motherboard repair".
+- Change: iphone-repair.html — new visible FAQ section (#iphone-faq, en/hi/pa, same style as booking.html's FAQ) just before the CTA, 4 questions: where to get iPhone repaired in Assandh (address + services already listed as cards), free diagnosis (pay only if you go ahead — same as booking FAQ), chip-level / logic board work (Power/Dead, SMC, NAND, CPU cards), timings 9 AM–9 PM + how to book (with the "timings may vary" note) and a link to booking.html. Matching FAQPage JSON-LD in head (text identical to the visible English answers). No prices, times, warranties or new services. Sitemap lastmod iphone-repair.html → 2026-12-24.
+- Checks: tags balanced, one H1, JSON-LD parses, sitemap.xml valid, no missing internal links, section renders in a headless browser with no JS errors.
+
+### Ideas for future days
+- Same short FAQ (en/hi/pa) + FAQPage JSON-LD on android-repair.html, using only facts already on the site (brands from booking FAQ, foldable card, free diagnosis, timings).
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews (ideally mentioning "iPhone repair Assandh"); bump home lastmod when reviews on the page change.
