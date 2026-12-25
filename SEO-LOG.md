@@ -574,3 +574,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews (ideally mentioning "iPhone repair Assandh"); bump home lastmod when reviews on the page change.
+
+## 2026-12-25 – Android repair FAQ + FAQPage schema
+- Research: searched "Samsung Vivo Oppo mobile repair shop Assandh Karnal". Results are Flipkart city pages (Karnal, Panipat, Chandigarh and others), Cashify (city picker + Karnal stores), IndiaMART sellers (Mobile Mart Karnal and others), a Google Sites shop from another town and gsmspecs "Vivo service centers in Karnal"; no Assandh/Karnal repair website has an Android FAQ.
+- Gap: android-repair.html had no FAQ (the idea from 2026-12-24), so no question-style text for "Android / Samsung / Vivo / Oppo repair in Assandh", "free mobile check-up", "Z Flip / Fold repair".
+- Change: android-repair.html — new visible FAQ section (#android-faq, en/hi/pa, same style as the iPhone FAQ) just before the CTA, 5 questions: where to get Android repaired in Assandh (address + brands from the meta description + fault types already listed as cards), free diagnosis (same as booking FAQ), chip-level work (Power/Dead, PMIC, CPU/RAM, eMMC/UFS, Short/Leakage, Qualcomm/MediaTek/Exynos/Unisoc cards) with an internal link to chip-level-repair.html, Galaxy Z Flip/Fold (foldable card), timings 9 AM–9 PM + how to book (with "timings may vary" note) and link to booking.html. Matching FAQPage JSON-LD in head (text identical to visible English answers). No prices, times, warranties or new services. Sitemap lastmod android-repair.html → 2026-12-25.
+- Checks: tags balanced, one H1, JSON-LD parses, sitemap.xml valid, no missing internal links, section renders in a headless browser (Hindi switch works) with no JS errors.
+
+### Ideas for future days
+- chip-level-repair.html (added in PR #16) is not in this log's audits yet — check its title/meta, schema and that it's in sitemap.xml; maybe a short FAQ there too.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (shop-video.jpg poster now exists on the home page — could be considered if the owner is happy with it as the share image).
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews (ideally mentioning the phone brand + "Assandh").
