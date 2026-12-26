@@ -586,3 +586,16 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image (shop-video.jpg poster now exists on the home page — could be considered if the owner is happy with it as the share image).
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews (ideally mentioning the phone brand + "Assandh").
+
+## 2026-12-26 – VideoObject schema for the home page shop video
+- Research: searched "mobile repairing course Karnal Panipat Haryana institute". Results are careers360/collegedunia/collegedekho course explainers, IndiaMART training sellers, Flipkart Karnal/Panipat repair pages and foreign institutes; no Karnal/Panipat-area repair training website competes.
+- Audit: chip-level-repair.html (the idea from 2026-12-25) is already complete — in sitemap.xml, local title/meta, canonical, LocalBusiness + Service + BreadcrumbList + FAQPage JSON-LD, visible FAQ, linked from all public pages. Nothing to change there. training.html is English-only (no language switcher) by design.
+- Gap: the "See Our Shop" video on index.html (added 2026-12-24, 1:02 min, poster shop-video.jpg) had no structured data, so Google can't show it as a video result / video thumbnail for the shop.
+- Change: index.html — VideoObject JSON-LD in head: name, description (same as the visible lede "A 1-minute look at our Assandh shop and repair work"), thumbnailUrl, contentUrl, uploadDate (= commit date the video was added), duration PT1M2S (from ffprobe), publisher → #business. No visible text changed, so sitemap lastmods stay.
+- Checks: tags balanced, all JSON-LD parses, sitemap.xml valid, no missing internal links.
+
+### Ideas for future days
+- shop-video.jpg poster (162 KB) could be recompressed/WebP to save bytes; video already preload="none".
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Owner could upload the same shop video to Google Business Profile and YouTube (YouTube URL could later go into sameAs/embedUrl).
+- Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews.
