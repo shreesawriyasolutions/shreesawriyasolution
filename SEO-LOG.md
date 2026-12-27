@@ -599,3 +599,16 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Owner could upload the same shop video to Google Business Profile and YouTube (YouTube URL could later go into sameAs/embedUrl).
 - Off-site: same name-address-phone on Justdial/IndiaMART; ask happy customers for Google reviews.
+
+## 2026-12-27 – Local H1 on the training page
+- Research: searched "mobile repair shop Safidon Jind Assandh screen replacement" and "mobile repairing institute Karnal chip level course". Results are IndiaMART sellers, Flipkart city pages (Karnal, Panipat and others), coursetakers/careers360/collegedunia course lists, odoo/Google Sites shops from other towns; no Assandh/Karnal-area repair or training website competes.
+- Audit: images in gallery/ and our-works/ (and shop-video.jpg) are already ~q80 progressive 1600×1000; recompressing saved only ~7% total, so left as is. Hours: owner confirmed 9 PM closing on 2026-12-19 (site is right; the scheduled-task prompt still says 8 PM).
+- Gap: training.html's H1 "Mobile Repair & Chip-Level Training" was the only public-page H1 without a place name (2026-11-06 made iPhone/Android H1s local; booking/chip-level/home already name Assandh). Title says "Mobile Repairing Course in Assandh, Karnal" but the H1 didn't match.
+- Change: training.html H1 → "Mobile Repair & Chip-Level Training" + small third line "in Assandh, Karnal" (inline-styled <small>, half size, so the mobile hero stays tidy). Also escaped the bare "&" as &amp;. training.html is English-only (no switcher), so no hi/pa text needed. Sitemap lastmod training.html → 2026-12-27.
+- Checks: tags balanced, all 3 JSON-LD blocks parse, sitemap.xml valid, no missing internal links, H1 renders at 390px and 1280px with no JS errors.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- WebP versions of carousel photos would save more than JPEG recompression, but needs <picture> support in the gallery/our-works carousel JS — only if done carefully.
+- Off-site: same name-address-phone on Justdial/IndiaMART (IndiaMART shows up for "mobile repairing institute Karnal" — a training listing there could help); ask happy customers/students for Google reviews.
