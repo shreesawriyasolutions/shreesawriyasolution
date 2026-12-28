@@ -612,3 +612,13 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - WebP versions of carousel photos would save more than JPEG recompression, but needs <picture> support in the gallery/our-works carousel JS — only if done carefully.
 - Off-site: same name-address-phone on Justdial/IndiaMART (IndiaMART shows up for "mobile repairing institute Karnal" — a training listing there could help); ask happy customers/students for Google reviews.
+
+## 2026-12-28 – No site change (checked the new home page FAQ from PR #18)
+- Research: searched "mobile repair shop Assandh Karnal" and "phone water damage repair Karnal Panipat dead phone repair". Results are still Flipkart city pages (Karnal, Panipat and others), Quikr Karnal, Cashify Karnal store, D&B/ueni/explurger/IndiaMART listings and generic water-damage blogs; no Assandh/Karnal-area repair website competes.
+- Audit: PR #18 (merged this morning) added a home page FAQ (#faq, en/hi/pa, 6 questions) + FAQPage JSON-LD and set home lastmod → 2026-12-27; it wasn't in this log yet. Checked: all 6 JSON-LD answers match the visible English text exactly, FAQ links (booking.html, training.html) exist. All 6 public pages: tags balanced, every JSON-LD block parses, canonical/og/twitter tags present, internal links resolve, sitemap.xml valid.
+- Decision: every public page now has a local title, local H1, meta description, FAQ + FAQPage schema and breadcrumbs, and the site has changed 8 days in a row. Nothing clearly worthwhile left on-page today, so no change — letting Google recrawl.
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Biggest remaining lever is off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone on Justdial/IndiaMART (IndiaMART ranks for "mobile repairing institute Karnal").
