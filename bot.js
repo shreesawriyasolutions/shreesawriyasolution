@@ -417,6 +417,7 @@
       if (!v) return;
       input.value = '';
       voiceMode = false;
+      stopSpeaking();
       handle(v);
     });
     setupVoice();
@@ -742,6 +743,10 @@
   var synth = window.speechSynthesis;
   var VOICE_LANG = { en: 'en-IN', hi: 'hi-IN', pa: 'pa-IN' };
   var micBtn = null, rec = null, listening = false, voiceMode = false;
+  // Bolne ki queue: lamba jawab ek hi utterance me dene se Chrome/Android
+  // par awaaz ~15 second ke baad beech me ruk/break ho jati hai, isliye
+  // jawab chhote-chhote hisson me ek ke baad ek bola jata hai.
+  var speakQueue = [], speakSeq = 0, speakTimer = null, resumeTimer = null, currentUtt = null;
 
   function toAsciiDigits(t) {
     return String(t).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); })
@@ -818,6 +823,64 @@
     return null;
   }
 
+  // Jawab ko bolne layak chhote hisson me todo: pehle sentence par,
+  // phir bhi lamba ho to comma/space par. Har hissa ~140 akshar se
+  // chhota rehta hai, taaki awaaz beech me break na ho.
+  function chunkText(text) {
+    var MAX = 140, sentences = [], parts = [], buf = '', i, ch;
+    for (i = 0; i < text.length; i++) {
+      ch = text[i];
+      buf += ch;
+      if ('।.!?'.indexOf(ch) !== -1) {
+        // 0.5 / 9.30 jaise number ke beech wala dot sentence ka end nahi hai
+        if (ch === '.' && /\d/.test(text[i - 1] || '') && /\d/.test(text[i + 1] || '')) continue;
+        sentences.push(buf.trim());
+        buf = '';
+      }
+    }
+    if (buf.trim()) sentences.push(buf.trim());
+    sentences.forEach(function (s) {
+      while (s.length > MAX) {
+        var head = s.slice(0, MAX + 1);
+        var cut = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '), head.lastIndexOf(': '));
+        if (cut < 40) cut = head.lastIndexOf(' ');
+        cut = cut < 20 ? MAX : cut + 1;
+        parts.push(s.slice(0, cut).trim());
+        s = s.slice(cut).trim();
+      }
+      if (s) parts.push(s);
+    });
+    return parts.filter(function (p) { return !!p; });
+  }
+
+  function speakNext(seq, voice, code) {
+    if (seq !== speakSeq) return;
+    var spk = box ? box.querySelector('.spk') : null;
+    if (!speakQueue.length) {
+      currentUtt = null;
+      if (resumeTimer) { clearInterval(resumeTimer); resumeTimer = null; }
+      if (spk) spk.classList.remove('on');
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(speakQueue.shift());
+    // Reference rakho: Chrome kabhi-kabhi chalti utterance ko bhool jata
+    // hai aur awaaz beech me ruk jati hai.
+    currentUtt = u;
+    u.lang = voice ? voice.lang : code;
+    if (voice) u.voice = voice;
+    u.rate = lang === 'en' ? 1 : 0.95;
+    var done = false;
+    function next() { if (!done) { done = true; speakNext(seq, voice, code); } }
+    u.onstart = function () { if (spk && seq === speakSeq) spk.classList.add('on'); };
+    u.onend = next;
+    u.onerror = function () {
+      // Roki gayi (cancel) awaaz ka error queue ko aage na badhaye;
+      // stopSpeaking seq badal deta hai, isliye yahan ruk jao.
+      if (seq === speakSeq) next();
+    };
+    try { synth.speak(u); } catch (e) { next(); }
+  }
+
   function speak(html) {
     if (!voiceMode || !synth) return;
     var d = document.createElement('div');
@@ -825,24 +888,52 @@
     var text = (d.textContent || '')
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B50}]/gu, '')
       .replace(/•/g, '').replace(/[“”"]/g, '').replace(/\s*–\s*/g, L({ en: ' to ', hi: ' से ', pa: ' ਤੋਂ ' }))
+      .replace(/₹\s*/g, L({ en: 'rupees ', hi: 'रुपये ', pa: 'ਰੁਪਏ ' }))
+      .replace(/\s*\/\s*/g, ' ').replace(/[()]/g, ' ').replace(/\+(?=\d)/g, '')
       .replace(/([।:!?])\s*\./g, '$1').replace(/(\.\s*){2,}/g, '. ').replace(/\s+/g, ' ').trim();
     if (!text) return;
     var code = VOICE_LANG[lang] || 'hi-IN';
     var v = pickVoice(code);
-    // Punjabi aawaz har phone me nahi hoti; na ho to chup rehna behtar
-    if (!v && lang === 'pa') return;
+    // Punjabi aawaz har phone me nahi hoti; na ho to chup rehna behtar.
+    // Voices abhi load na hui hon to faisla begin() me hoga.
+    var voicesReady = !synth.getVoices || synth.getVoices().length > 0;
+    if (!v && lang === 'pa' && voicesReady) return;
+    var wasBusy = !!(synth.speaking || synth.pending);
     stopSpeaking();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = v ? v.lang : code;
-    if (v) u.voice = v;
-    u.rate = lang === 'en' ? 1 : 0.95;
-    var spk = box.querySelector('.spk');
-    u.onstart = function () { spk.classList.add('on'); };
-    u.onend = u.onerror = function () { spk.classList.remove('on'); };
-    synth.speak(u);
+    var seq = ++speakSeq;
+    speakQueue = chunkText(text);
+    if (!speakQueue.length) return;
+    // Kuch browser bolte-bolte khud pause ho jate hain; pause dikhe to
+    // resume karke awaaz wapas chalao.
+    resumeTimer = setInterval(function () {
+      if (synth && synth.paused) { try { synth.resume(); } catch (e) {} }
+    }, 1000);
+    function begin() {
+      if (seq !== speakSeq) return;
+      if (!v) v = pickVoice(code);
+      if (!v && lang === 'pa') {
+        speakQueue = [];
+        if (resumeTimer) { clearInterval(resumeTimer); resumeTimer = null; }
+        return;
+      }
+      speakNext(seq, v, code);
+    }
+    // cancel() ke turant baad speak() karne se Chrome/Safari kabhi-kabhi
+    // nayi awaaz ko bhi kaat deta hai, isliye halki si der. Voices load
+    // na hui hon to thoda aur ruko, warna Hindi jawab English awaaz me
+    // padha jata hai aur awaaz tootti hui lagti hai.
+    var delay = wasBusy ? 150 : 0;
+    if (!voicesReady) delay = Math.max(delay, 600);
+    if (delay) speakTimer = setTimeout(begin, delay);
+    else begin();
   }
 
   function stopSpeaking() {
+    speakSeq++;
+    speakQueue = [];
+    currentUtt = null;
+    if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+    if (resumeTimer) { clearInterval(resumeTimer); resumeTimer = null; }
     if (synth) { try { synth.cancel(); } catch (e) {} }
     if (box) box.querySelector('.spk').classList.remove('on');
   }
