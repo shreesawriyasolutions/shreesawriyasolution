@@ -622,3 +622,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Biggest remaining lever is off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone on Justdial/IndiaMART (IndiaMART ranks for "mobile repairing institute Karnal").
+
+## 2026-12-29 – No site change (audit only)
+- Research: searched "mobile repair Kaithal Jind Panipat iPhone screen battery replacement shop" and "shreesawriyasolutions.in". Results are still Flipkart city pages (Panipat, Karnal and others), IndiaMART/ueni/D&B listings, odoo/Google Sites shops from other towns, mHeal press releases and a bino.bot Kaithal directory; no Assandh/Karnal-area repair website competes. The brand-domain search (US engine) doesn't show the site yet — nothing on-page to fix for that.
+- Audit: no commits since yesterday's check. All 6 public pages have local titles (58–78 chars), meta descriptions (152–176 chars), one H1, og:image; LocalBusiness has hasMap; robots.txt allows all + sitemap; 404.html is noindex.
+- Decision: nothing clearly worthwhile on-page; no change (letting Google recrawl the recent FAQ/H1 work).
+
+### Ideas for future days
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- booking.html title is 78 chars (may be cut in results); could shorten only if Search Console shows it matters.
+- Off-site is the main lever now: Google reviews mentioning the repair + "Assandh"; same name-address-phone on Justdial/IndiaMART.
