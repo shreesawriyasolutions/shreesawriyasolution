@@ -633,3 +633,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - booking.html title is 78 chars (may be cut in results); could shorten only if Search Console shows it matters.
 - Off-site is the main lever now: Google reviews mentioning the repair + "Assandh"; same name-address-phone on Justdial/IndiaMART.
+
+## 2026-12-30 – No site change (checked the Sunday-hours update from PR #19)
+- Research: searched "mobile repair shop Assandh Sunday open". Results are explurger/IndiaMART/ueni/D&B listings, Google Sites/odoo shops from other towns and unrelated news; no Assandh/Karnal-area repair website competes.
+- Audit: PR #19 (merged last night by the owner) changed hours to Mon–Sat 9 AM–9 PM, Sun 9 AM–7 PM; it wasn't in this log yet. Checked all 6 public pages + bot.js: openingHoursSpecification (two blocks) on every page, home meta description, hours table, open/closed badge (Sunday closes 19:00), booking Sunday slot disabling, and every FAQ answer (visible en/hi/pa + FAQPage JSON-LD) all say the same hours; no "every day 9–9" text left. All pages: tags balanced, one H1, all JSON-LD parses, internal links resolve, sitemap.xml valid (lastmods already → 2026-12-29).
+- Note: the scheduled-task prompt still says "open every day 9 AM–8 PM"; the site (owner's own edits) is the source of truth: Mon–Sat 9–9, Sun 9–7.
+- Decision: nothing clearly worthwhile on-page; no change.
+
+### Ideas for future days
+- Owner should set the same hours in Google Business Profile (Sunday 9 AM–7 PM) so Google, the site and schema agree.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
