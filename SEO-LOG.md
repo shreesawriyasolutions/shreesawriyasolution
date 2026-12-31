@@ -645,3 +645,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
+
+## 2026-12-31 – No site change (audit only)
+- Research: searched "mobile repair training course Assandh Karnal chip level". Results are careers360/collegedunia/collegedekho explainers, IndiaMART training category pages and sellers from other cities, coursetakers/udemy and a mobfixer press item; no Assandh/Karnal-area training website competes.
+- Audit: no commits since yesterday's check. All 6 public pages have local titles, 3–4 JSON-LD blocks each, no <img> without alt. training.html has ItemList of 4 Course items (name, description, url, provider) + FAQPage + BreadcrumbList. Google's Course-list rich result now also wants offers/hasCourseInstance (fees, mode, duration) — the site doesn't state these, so they can't be added without inventing facts.
+- Decision: nothing clearly worthwhile on-page; no change.
+
+### Ideas for future days
+- If the owner publishes course fees/duration/batch mode on training.html, add `offers` + `hasCourseInstance` (courseMode "Onsite", location) to the Course items for Course rich results.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
