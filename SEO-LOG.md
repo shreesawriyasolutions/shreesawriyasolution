@@ -656,3 +656,15 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
+
+## 2027-01-01 – Page speed: stop loading the expired Diwali script on public pages
+- Research: searched "Apple Watch glass repair Karnal Panipat Assandh" (the new Our Works poster from 2026-12-31 shows an Apple Watch glass change). Results are Bangalore repair shops (fixkart, Fixcare), Apple/iCare service pages, blogs and Flipkart Karnal/Panipat city pages; no Karnal-area shop ranks for watch repair.
+- Audit: new Our Works image has a local alt text. All 6 public pages: logos have width/height, scripts are deferred. Found diwali.js (10.9 KB) still requested on every public page although its own date check turned it off after 10 Nov 2026 — a wasted request on every page load.
+- Change: removed the `<script src="diwali.js" defer>` line from index, iphone-repair, android-repair, training, booking and chip-level-repair (the file's own comment says this is how to remove it). diwali.js/diwali.css files kept, and card.html/track.html (admin) not touched, so the theme can be reused next Diwali. No visible change, so sitemap lastmods stay.
+- Checks: tags balanced, all JSON-LD parses, sitemap.xml valid, no missing internal links, all 6 pages load in a headless browser with no JS errors.
+
+### Ideas for future days
+- Apple Watch / AirPods repair: photos exist in Our Works, but no page text says the shop repairs them. If the owner confirms these are regular services, add a short line/card on iphone-repair.html (and Service schema) — not before.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
+- Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
