@@ -668,3 +668,14 @@ Running log of SEO work, so the same thing isn't done twice. Newest at the botto
 - `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
 - Shop photo (front/counter, 16:10, <300 KB) from the owner → LocalBusiness image + og:image/twitter:image.
 - Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
+
+## 2027-01-02 – No site change (audit only)
+- Research: searched "mobile phone battery charging port repair Assandh Karnal shop". Results are Flipkart city pages (Karnal, Panipat and others), Canadian/US repair chains (Mobile Klinik, Asurion), generic how-to blogs and ueni/Google Sites shops from other towns; no Assandh/Karnal-area repair website competes.
+- Audit: no commits since yesterday's Diwali-script removal. All 6 public pages keep their local titles; every <img> has alt + width/height; owner.jpeg (50 KB) is lazy; shop video is preload="none"; bot.js (72 KB) is deferred; no missing files among home page resources; sitemap lastmods unchanged (2026-12-29).
+- Decision: nothing clearly worthwhile on-page; no change.
+
+### Ideas for future days
+- bot.js is the largest script (72 KB) on every public page; could later load it on first interaction/idle instead of at page load — only if the chat bot keeps working exactly the same.
+- Apple Watch / AirPods repair line + Service schema only if the owner confirms these are regular services.
+- `geo` (lat/long) in LocalBusiness JSON-LD once the owner shares the exact Google Business Profile map pin.
+- Off-site: Google reviews mentioning the repair + "Assandh"; same name-address-phone (and hours) on Justdial/IndiaMART.
